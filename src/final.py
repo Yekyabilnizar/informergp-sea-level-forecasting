@@ -34,7 +34,9 @@ for kind in kinds:
         if os.path.exists(f):
             continue
         t = time.time()
-        m, _ = fit(kind, cfg, D, seed, b["best_epoch"], use_val=False)
+        m, hist = fit(kind, cfg, D, seed, b["best_epoch"], use_val=False)
+        json.dump({k: [float(v) for v in vals] for k, vals in hist.items()},
+                  open(f"{outdir}/{kind}_seed{seed}_hist.json", "w"))
         mu, var, y = predict(kind, m, D, "test")
         s, c = sc.scale_[0], sc.mean_[0]
         np.savez(f, mu=mu * s + c, sd=(np.sqrt(var) * s if var is not None else np.zeros(0)),
