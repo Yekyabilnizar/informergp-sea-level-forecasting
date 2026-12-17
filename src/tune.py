@@ -7,7 +7,13 @@ est, sc, z = load(path)
 ARCH = {"InformerGP": dict(d_model=64, n_heads=2, e_layers=4),        # arsitektur terbaik dari tuning sebelumnya
         "LSTM": dict(n_layers=3, d_model=64, dropout=0.01)}
 grid = dict(L=[96, 168], time=["none", "tide"], target=["raw", "sdiff"], lr=[1e-4, 1e-3])
+done = set()
+if os.path.exists(out):                                   # lanjutkan dari konfigurasi yang sudah selesai
+    for l in open(out):
+        r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
 for L, tk, tg, lr in itertools.product(*grid.values()):
+    if (kind, L, tk, tg, lr) in done:
+        continue
     D = build_data(z, L, tk, tg)
     cfg = dict(ARCH[kind], lr=lr, patience=10)
     t = time.time()
