@@ -3,3 +3,17 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797619564.832162   24568 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797619566.439560   24568 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "InformerGP", "L": 96, "time": "tide", "target": "raw", "lr": 0.001, "best_epoch": 13, "beta": 0.5, "max_epochs": 150, "val": {"RMSE": 0.04179251510760854, "MAE": 0.03322098822002987, "MAPE": 1.8487834668205223, "NLL": -1.7639410561231104, "CRPS": 0.023524155174356482, "PICP80": 0.7738049095607236, "MPIW80": 0.0998054212954057, "PICP90": 0.8681201550387597, "MPIW90": 0.1280988714156071, "PICP95": 0.9301356589147287, "MPIW95": 0.1526392198800949}, "secs": 893}
+2026-12-18 19:01:04 end tune_InformerGP_5 rc=0
+2026-12-18 19:01:04 start tune_LSTM_7
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797620465.395232   26676 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797620466.810241   26676 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "LSTM", "L": 96, "time": "tide", "target": "sdiff", "lr": 0.001, "best_epoch": 95, "beta": null, "max_epochs": 150, "val": {"RMSE": 0.010929108658030958, "MAE": 0.008404219029519818, "MAPE": 0.47136671178935624}, "secs": 1015}
+2026-12-18 19:18:04 end tune_LSTM_7 rc=0
+2026-12-18 19:18:04 start tune_InformerGP_8
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797621485.365103   29834 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797621486.529158   29834 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
