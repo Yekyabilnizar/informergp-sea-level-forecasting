@@ -3,6 +3,7 @@
 | File | Content |
 |---|---|
 | `PasutTJP.xlsx` | Series used in the experiments (sheet `Hour`, 2,064 hourly values). |
+| `PasutTJP_2025_perjam.xlsx` | Full year 2025, hourly means of the 10-minute values (8,753 hours), same columns as `PasutTJP.xlsx` (`Jam`, `Waktu`, `EST`, `MSL`, `LAT`) plus start/end times in UTC and WIB. Rows 2025-09-01 00:00 UTC onwards reproduce `PasutTJP.xlsx` exactly. |
 | `PasutTJP_2025_10menit.xlsx` | Full year 2025 at 10-minute resolution (EST, MSL, LAT; UTC and WIB), hourly means, monthly summary. |
 | `raw/bmkg_pasut_TJP_3000000009_20250101_20251231_UTC.json` | Raw response of the BMKG tide chart (`maritim.bmkg.go.id/pasut/data/UTC/3000000009/20250101/20251231`), saved from the browser on 2026-12-18. |
 
