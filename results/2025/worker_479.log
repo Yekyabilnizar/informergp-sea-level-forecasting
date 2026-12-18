@@ -3,3 +3,10 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797632307.059495     480 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797632308.468203     480 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "InformerGP", "L": 168, "time": "none", "target": "sdiff", "lr": 0.001, "best_epoch": 22, "beta": 0.5, "max_epochs": 150, "val": {"RMSE": 0.02411856544664067, "MAE": 0.018604409078786847, "MAPE": 1.0495162964320126, "NLL": -2.215668404773059, "CRPS": 0.013986639577770806, "PICP80": 0.9119509043927648, "MPIW80": 0.08638179963998927, "PICP90": 0.968733850129199, "MPIW90": 0.11086983954488944, "PICP95": 0.9896640826873385, "MPIW95": 0.1321095621635693}, "secs": 4422}
+2026-12-18 23:32:13 end tune_InformerGP_11 rc=0
+2026-12-18 23:32:13 start tune_LSTM_13
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797636734.136353    2656 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797636735.119864    2656 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
