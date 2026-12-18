@@ -231,7 +231,7 @@ for k in AV:
     calib[k] = c
     ax.plot(nom, c, color=COL[k], lw=1.4, label=LABEL[k])
 ax.set(xlabel="Nominal coverage", ylabel="Observed coverage", xlim=(0, 1), ylim=(0, 1))
-ax.legend(frameon=False, fontsize=6.5, loc="upper left")
+ax.legend(frameon=False, fontsize=6.5, loc="lower right")
 fig.tight_layout(); fig.savefig(f"{out}/fig_calibration.png", dpi=300); plt.close(fig)
 pd.DataFrame(calib, index=pd.Index(nom.round(2), name="nominal")).to_csv(f"{out}/calibration.csv")
 
@@ -310,6 +310,64 @@ if cf:
         a.set(title=LABEL.get(k, k), xlabel="Epoch"); a.title.set_fontsize(8)
     np.atleast_1d(axs)[0].set_ylabel("Loss"); np.atleast_1d(axs)[0].legend(frameon=False, fontsize=7)
     fig.tight_layout(); fig.savefig(f"{out}/fig_loss_curves.png", dpi=300); plt.close(fig)
+
+# ------------------------------------------------------------------ extra diagnostics
+# (a) error statistics over all windows and lead times (seed-averaged forecasts)
+rows = []
+for k in AV:
+    e = (AV[k][0] - Y).ravel()
+    rows.append(dict(Model=LABEL[k], bias=e.mean(), sd=e.std(ddof=1), skewness=stats.skew(e),
+                     excess_kurtosis=stats.kurtosis(e), max_abs=np.abs(e).max()))
+pd.DataFrame(rows).to_csv(f"{out}/table_error_stats.csv", index=False)
+
+# (b) spring / neap: test days with an observed daily range above / below the median of the test days
+day = np.array(time[tg.ravel()].date).reshape(tg.shape)
+_g = pd.Series(yall[T2:], index=time[T2:]).groupby(time[T2:].date)
+test_days = _g.agg(lambda v: v.max() - v.min())[_g.size() == 24]          # complete calendar days only
+spring_days = set(test_days.index[test_days >= test_days.median()])
+neap_days = set(test_days.index) - spring_days
+spring = np.vectorize(lambda d_: d_ in spring_days)(day)
+neap = np.vectorize(lambda d_: d_ in neap_days)(day)
+sn = []
+for k in AV:
+    mu, sd = AV[k]
+    row = {"Model": LABEL[k]}
+    for nm, msk in (("Spring (daily range >= median)", spring), ("Neap (daily range < median)", neap)):
+        row[f"RMSE {nm}"] = np.sqrt(np.mean((mu - Y)[msk] ** 2))
+        if sd is not None:
+            row[f"PICP95 {nm}"] = np.mean((np.abs(Y - mu) <= 1.96 * sd)[msk])
+    sn.append(row)
+pd.DataFrame(sn).to_csv(f"{out}/table_spring_neap.csv", index=False)
+test_days.to_csv(f"{out}/test_daily_range.csv", header=["range_m"])
+
+# (c) daily high and low water: height and timing errors of the day-ahead (lead 24 h) forecast series
+pk = []
+for k in AV:
+    for h in (0, H - 1):
+        idx = tgt0 + h
+        fc = pd.Series(AV[k][0][:, h], index=time[idx]); ob = pd.Series(yall[idx], index=time[idx])
+        for nm, fn in (("HW", "idxmax"), ("LW", "idxmin")):
+            dh, dt = [], []
+            for dday, o in ob.groupby(ob.index.date):
+                if len(o) < 24:
+                    continue
+                f_ = fc[o.index]
+                to, tf = getattr(o, fn)(), getattr(f_, fn)()
+                dh.append(f_[tf] - o[to]); dt.append((tf - to).total_seconds() / 3600)
+            pk.append(dict(Model=LABEL[k], lead=h + 1, event=nm, days=len(dh), height_bias=np.mean(dh),
+                           height_mae=np.mean(np.abs(dh)), timing_mae_h=np.mean(np.abs(dt))))
+pd.DataFrame(pk).to_csv(f"{out}/table_peaks.csv", index=False)
+
+# (d) predictive spread per lead time and standardized residuals of the probabilistic models
+sp = {}
+for k in runs:
+    if runs[k][0]["sd"] is None:
+        continue
+    sp[f"{k}_SD"] = np.mean([r["sd"].mean(0) for r in runs[k]], 0)
+    zz = np.concatenate([((r["y"] - r["mu"]) / r["sd"]).ravel() for r in runs[k]])
+    sp[f"{k}_zmean"], sp[f"{k}_zsd"] = zz.mean(), zz.std()
+pd.DataFrame({c: v for c, v in sp.items() if np.ndim(v)}, index=pd.Index(range(1, H + 1), name="lead_h")).to_csv(f"{out}/predictive_sd.csv")
+json.dump({c: float(v) for c, v in sp.items() if not np.ndim(v)}, open(f"{out}/standardized_residuals.json", "w"), indent=1)
 
 # ------------------------------------------------------------------ cost
 rj = f"{fdir}/runs.jsonl"
