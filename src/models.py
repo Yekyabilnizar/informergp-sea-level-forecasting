@@ -326,8 +326,15 @@ class GPPriorLayer(tf.keras.layers.Layer):
 class InformerGP(tf.keras.Model):
     def __init__(self, c_in, c_out, seq_len, pred_len, d_model=64, n_heads=4,
                  e_layers=2, d_layers=1, kl_weight=1e-3, d_z=16, period_init=12.42,
-                 period2_init=None, use_gp=True, head="gauss", beta=0.0, loss_mode="nll"):
+                 period2_init=None, use_gp=True, head="gauss", beta=0.0, loss_mode="nll",
+                 ar_highway=False):
         super().__init__()
+        # ar_highway=True: a linear autoregressive path (LSTNet-style, Lai et al., 2018) maps the
+        # encoder's value channel (seq_len past values) to the pred_len outputs and is added to the
+        # predictive mean. The linear path carries the harmonic tide; the Informer models the rest.
+        self.ar_highway = ar_highway
+        if ar_highway:
+            self.ar = tf.keras.layers.Dense(pred_len)
         # loss_mode="nll": Gaussian NLL for mean and variance together (iterations 1-2).
         # loss_mode="decoupled": the mean is fitted with MSE; the variance head is fitted with the NLL
         # of stop_gradient(mean), so a large predicted variance cannot hide errors of the mean
@@ -366,6 +373,8 @@ class InformerGP(tf.keras.Model):
                                self_mask=causal, training=training)
         dec_pred = dec_out[:, -self.pred_len:]
         mean = self.out_proj(dec_pred)
+        if self.ar_highway:
+            mean = mean + self.ar(x_enc[..., 0])[..., None]
         logvar = tf.clip_by_value(self.logvar_proj(dec_pred), -7.0, 5.0)
         return mean, logvar, kl, mu_z, log_s
 
