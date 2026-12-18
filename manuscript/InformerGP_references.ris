@@ -414,22 +414,6 @@ UR  - https://doi.org/10.1007/s10618-022-00894-5
 ER  - 
 
 TY  - JOUR
-AU  - D. Salinas
-AU  - V. Flunkert
-AU  - J. Gasthaus
-AU  - T. Januschowski
-TI  - DeepAR: Probabilistic forecasting with autoregressive recurrent networks
-PY  - 2020
-JO  - International Journal of Forecasting
-VL  - 36
-IS  - 3
-SP  - 1181
-EP  - 1191
-DO  - 10.1016/j.ijforecast.2019.07.001
-UR  - https://doi.org/10.1016/j.ijforecast.2019.07.001
-ER  - 
-
-TY  - JOUR
 AU  - M. B. Al Sawaf
 TI  - Probabilistic Water Level Forecasting in a Tidal Estuary Using Residual Deep Learning and Monte Carlo Dropout
 PY  - 2026
@@ -683,6 +667,29 @@ SP  - 253
 EP  - 263
 DO  - 10.1080/07350015.1995.10524599
 UR  - https://doi.org/10.1080/07350015.1995.10524599
+ER  - 
+
+TY  - CONF
+AU  - M. Seitzer
+AU  - A. Tavakoli
+AU  - D. Antic
+AU  - G. Martius
+TI  - On the pitfalls of heteroscedastic uncertainty estimation with probabilistic neural networks
+PY  - 2022
+T2  - International Conference on Learning Representations (ICLR)
+ER  - 
+
+TY  - JOUR
+AU  - L. Sluijterman
+AU  - E. Cator
+AU  - T. Heskes
+TI  - Optimal training of Mean Variance Estimation neural networks
+PY  - 2024
+JO  - Neurocomputing
+VL  - 597
+SP  - 127929
+DO  - 10.1016/j.neucom.2024.127929
+UR  - https://doi.org/10.1016/j.neucom.2024.127929
 ER  - 
 
 TY  - JOUR
