@@ -1,0 +1,5 @@
+kind,params,test_windows,mc_samples,inference_s_test_set,inference_ms_per_window
+InformerGP,271271,209,30,10.987,52.57
+Informer-G,268098,209,30,0.666,3.19
+Informer,268098,209,1,0.601,2.88
+LSTM,86040,209,1,0.386,1.85
