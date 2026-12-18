@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 venv/
+results/2025/**/ckpt/
+results/2025/*.ckpt/
+results/2025/jobs/*.lock
+*.tmp
+*.tmp.npz
