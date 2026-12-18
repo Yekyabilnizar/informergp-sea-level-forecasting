@@ -38,6 +38,8 @@ The protocol is fixed before the test set is used.
 | File | Content |
 |---|---|
 | `notebooks/Kajian_Empiris_GPprior_original.ipynb` | Original notebook (first submission), with outputs |
+| `notebooks/Extra_baselines.ipynb` | Additional comparison methods requested by Reviewer A (probabilistic LSTM, DeepAR-style LSTM, GRU, DLinear, GP regression, SARIMA), same protocol; not run yet |
+| `src/extra_baselines.py` | Code for these methods; results go to `results/extra/` |
 | `src/orig_models.py` | Model code extracted from that notebook, unchanged |
 | `src/models.py` | Revised model: temporal embedding `X_time`, optional second periodic kernel, ablation flags |
 | `src/exp.py` | Data windows, models (InformerGP, Informer + Gaussian head, Informer, BiLSTM), metrics (RMSE, MAE, MAPE, NLL, CRPS, PICP/MPIW at 80/90/95 %) |
