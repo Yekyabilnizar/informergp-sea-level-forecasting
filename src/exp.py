@@ -78,7 +78,7 @@ def build_informer(c_in, L, cfg, use_gp, head):
     m = InformerGP(c_in=c_in, c_out=1, seq_len=L, pred_len=PRED_LEN, d_model=cfg["d_model"],
                    n_heads=cfg["n_heads"], e_layers=cfg["e_layers"], d_layers=1,
                    kl_weight=1e-3, period2_init=cfg.get("period2"), use_gp=use_gp, head=head,
-                   beta=cfg.get("beta", 0.0))
+                   beta=cfg.get("beta", 0.0), loss_mode=cfg.get("loss_mode", "nll"))
     m.compile(optimizer=Adam(cfg["lr"]), jit_compile=True)
     return m
 
@@ -112,7 +112,8 @@ def fit(kind, cfg, D, seed, epochs, use_val=True):
     else:
         xs = lambda k: [D[k][0], D[k][1]]; ys = lambda k: D[k][2]
     if use_val:
-        es = EarlyStopping(monitor="val_loss", patience=cfg["patience"], restore_best_weights=True)
+        es = EarlyStopping(monitor=cfg.get("monitor", "val_loss"), patience=cfg["patience"],
+                           restore_best_weights=True)
         h = m.fit(xs("train"), ys("train"), validation_data=(xs("val"), ys("val")),
                   epochs=epochs, batch_size=BATCH, verbose=0, callbacks=[es])
     else:

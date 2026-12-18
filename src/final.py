@@ -28,7 +28,8 @@ ARCH_INF = dict(d_model=64, n_heads=2, e_layers=4)
 for kind in kinds:
     b = best[kind]
     D = build_data(z, b["L"], b["time"], b["target"])
-    cfg = dict(ARCH.get(kind, ARCH_INF), lr=b["lr"], patience=10, beta=b.get("beta") or 0.0)
+    cfg = dict(ARCH.get(kind, ARCH_INF), lr=b["lr"], patience=10, beta=b.get("beta") or 0.0,
+               loss_mode=b.get("loss_mode") or "nll")
     for seed in range(41, 51):
         f = f"{outdir}/{kind}_seed{seed}.npz"
         if os.path.exists(f):

@@ -326,8 +326,13 @@ class GPPriorLayer(tf.keras.layers.Layer):
 class InformerGP(tf.keras.Model):
     def __init__(self, c_in, c_out, seq_len, pred_len, d_model=64, n_heads=4,
                  e_layers=2, d_layers=1, kl_weight=1e-3, d_z=16, period_init=12.42,
-                 period2_init=None, use_gp=True, head="gauss", beta=0.0):
+                 period2_init=None, use_gp=True, head="gauss", beta=0.0, loss_mode="nll"):
         super().__init__()
+        # loss_mode="nll": Gaussian NLL for mean and variance together (iterations 1-2).
+        # loss_mode="decoupled": the mean is fitted with MSE; the variance head is fitted with the NLL
+        # of stop_gradient(mean), so a large predicted variance cannot hide errors of the mean
+        # (cf. Skafte et al., 2019; Seitzer et al., 2022). The GP KL term is unchanged.
+        self.loss_mode = loss_mode
         self.pred_len, self.kl_weight = pred_len, kl_weight
         # beta-NLL (Seitzer et al., 2022): each point's NLL is weighted by stop_gradient(var**beta).
         # beta = 0 gives the ordinary Gaussian NLL (iteration 1); beta = 0.5 is used in iteration 2.
@@ -376,6 +381,11 @@ class InformerGP(tf.keras.Model):
         nll_pt = 0.5 * (tf.math.log(2.0 * np.pi) + logvar
                         + tf.square(y - mean) / (tf.exp(logvar) + 1e-6))
         nll = tf.reduce_mean(nll_pt)
+        if self.loss_mode == "decoupled":
+            m_sg = tf.stop_gradient(mean)
+            nll_var = tf.reduce_mean(0.5 * (tf.math.log(2.0 * np.pi) + logvar
+                                            + tf.square(y - m_sg) / (tf.exp(logvar) + 1e-6)))
+            return tf.reduce_mean(tf.square(y - mean)) + nll_var + self.kl_weight * kl, nll
         if self.beta > 0:
             w = tf.stop_gradient(tf.exp(self.beta * logvar))
             return tf.reduce_mean(w * nll_pt) + self.kl_weight * kl, nll
