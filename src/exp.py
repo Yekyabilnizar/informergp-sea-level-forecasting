@@ -61,11 +61,22 @@ def make_windows(z, tf_, t_start, t_end, L, target):
     return a(Xe), a(Xd), a(Y), a(B), np.asarray(S)
 
 
+AR_ALPHA = 0.1    # ridge penalty of the AR baseline; chosen on validation RMSE from {0.1, 1, 10}
+
+
 def build_data(z, L, tkind, target):
+    """target='ar': two-stage hybrid (Zhang, 2003). A ridge AR model on the last L values, fitted on
+    the TRAINING windows only, gives the base forecast; the network models the residual y - base."""
     tf_ = time_feats(len(z), tkind)
     out = {}
     for name, (a, b) in {"train": (0, T1), "val": (T1, T2), "test": (T2, T3), "trval": (0, T2)}.items():
-        out[name] = make_windows(z, tf_, a, b, L, target)
+        out[name] = make_windows(z, tf_, a, b, L, "raw" if target == "ar" else target)
+    if target == "ar":
+        from sklearn.linear_model import Ridge
+        ar = Ridge(alpha=AR_ALPHA).fit(out["train"][0][..., 0], out["train"][2][..., 0])
+        for name, (Xe, Xd, Y, B, S) in out.items():
+            base = ar.predict(Xe[..., 0]).astype(np.float32)[..., None]
+            out[name] = (Xe, Xd, Y - base, base, S)
     # pemeriksaan kebocoran
     assert out["train"][4].max() + PRED_LEN <= T1
     assert out["val"][4].min() >= T1 and out["val"][4].max() + PRED_LEN <= T2
