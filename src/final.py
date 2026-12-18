@@ -21,7 +21,8 @@ for k in ("InformerGP", "LSTM", "BiLSTM"):
     cand = [r for r in rows if r["kind"] == k]
     if cand:
         best[k] = min(cand, key=lambda r: r["val"]["RMSE"])
-best["Informer-G"] = best["Informer"] = best["InformerGP"]
+for k in ("Informer-G", "Informer", "InformerGP-per", "InformerGP-se", "InformerGP-fixp"):
+    best[k] = best["InformerGP"]      # ablation and kernel-sensitivity models reuse the InformerGP configuration
 json.dump(best, open(f"{outdir}/selected_configs.json", "w"), indent=1)
 ARCH = {"LSTM": dict(n_layers=3, d_model=64, dropout=0.01),
         "BiLSTM": dict(n_layers=3, d_model=64, dropout=0.01)}
@@ -31,7 +32,8 @@ for kind in kinds:
     b = best[kind]
     D = build_data(z, b["L"], b["time"], b["target"])
     cfg = dict(ARCH.get(kind, ARCH_INF), lr=b["lr"], patience=10, beta=b.get("beta") or 0.0)
-    for seed in range(41, 51):
+    seeds = range(41, 46) if kind.startswith("InformerGP-") else range(41, 51)   # kernel variants: 5 seeds
+    for seed in seeds:
         f = f"{outdir}/{kind}_seed{seed}.npz"
         if os.path.exists(f):
             continue
@@ -44,5 +46,7 @@ for kind in kinds:
         np.savez(f, mu=mu * s + c, sd=(np.sqrt(var) * s if var is not None else np.zeros(0)),
                  y=y * s + c, starts=D["test"][4])
         rec = dict(kind=kind, seed=seed, **metrics(y, mu, var, sc), secs=round(time.time() - t))
+        if kind.startswith("InformerGP"):          # learned GP kernel hyperparameters
+            rec["kernel"] = {k: float(v) for k, v in m.gp_prior.kernel_params().items()}
         print(json.dumps(rec), flush=True)
         open(f"{outdir}/runs.jsonl", "a").write(json.dumps(rec) + "\n")

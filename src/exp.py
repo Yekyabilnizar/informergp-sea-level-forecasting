@@ -18,10 +18,9 @@ from tensorflow.keras.initializers import Orthogonal, GlorotNormal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from models import InformerGP, predict_mc
+from dataset import DATASET, TRAIN_N, VAL_N, TEST_N, T1, T2, T3, BATCH, START_WIB
 
-TRAIN_N, VAL_N, TEST_N = 1600, 232, 232
-PRED_LEN, LABEL_LEN, BATCH = 24, 48, 32
-T1, T2, T3 = TRAIN_N, TRAIN_N + VAL_N, TRAIN_N + VAL_N + TEST_N
+PRED_LEN, LABEL_LEN = 24, 48
 PERIODS = {"none": [], "hour": [24.0], "tide": [24.0, 12.4206, 25.8193]}   # jam (S1), M2, O1
 
 
@@ -51,7 +50,7 @@ def make_windows(z, tf_, t_start, t_end, L, target):
     (fitur waktu masa depan = kalender, diketahui). target='raw' -> y; 'sdiff' -> y - y(t-24)."""
     Xe, Xd, Y, B, S = [], [], [], [], []
     full = np.concatenate([z, tf_], 1)
-    for s in range(max(t_start, L), t_end - PRED_LEN + 1):
+    for s in range(max(t_start, L, LABEL_LEN), t_end - PRED_LEN + 1):   # LABEL_LEN: decoder history (matters only for L < 48)
         Xe.append(full[s - L:s])
         dec_val = np.concatenate([z[s - LABEL_LEN:s], np.zeros((PRED_LEN, 1), np.float32)])
         Xd.append(np.concatenate([dec_val, tf_[s - LABEL_LEN:s + PRED_LEN]], 1))
@@ -78,7 +77,8 @@ def build_informer(c_in, L, cfg, use_gp, head):
     m = InformerGP(c_in=c_in, c_out=1, seq_len=L, pred_len=PRED_LEN, d_model=cfg["d_model"],
                    n_heads=cfg["n_heads"], e_layers=cfg["e_layers"], d_layers=1,
                    kl_weight=1e-3, period2_init=cfg.get("period2"), use_gp=use_gp, head=head,
-                   beta=cfg.get("beta", 0.0))
+                   beta=cfg.get("beta", 0.0), kernel=cfg.get("kernel", "per+se"),
+                   learn_period=cfg.get("learn_period", True))
     m.compile(optimizer=Adam(cfg["lr"]), jit_compile=True)
     return m
 
@@ -100,6 +100,10 @@ KINDS = {  # nama -> (builder, probabilistik?)
     "InformerGP":  lambda c, L, cfg: build_informer(c, L, cfg, True, "gauss"),
     "Informer-G":  lambda c, L, cfg: build_informer(c, L, cfg, False, "gauss"),   # Informer + Gaussian head
     "Informer":    lambda c, L, cfg: build_informer(c, L, cfg, False, "mse"),     # Informer deterministik
+    # kernel sensitivity (InformerGP configuration, only the GP kernel changed)
+    "InformerGP-per":   lambda c, L, cfg: build_informer(c, L, dict(cfg, kernel="per"), True, "gauss"),
+    "InformerGP-se":    lambda c, L, cfg: build_informer(c, L, dict(cfg, kernel="se"), True, "gauss"),
+    "InformerGP-fixp":  lambda c, L, cfg: build_informer(c, L, dict(cfg, learn_period=False), True, "gauss"),
     "LSTM":        build_lstm,                                                     # standard (unidirectional) LSTM
     "BiLSTM":      lambda c, L, cfg: build_lstm(c, L, cfg, bidirectional=True),   # original notebook
 }
@@ -127,7 +131,7 @@ def predict(kind, m, D, split, n_mc=30):
     Xe, Xd, Y, B, S = D[split]
     if kind in ("LSTM", "BiLSTM"):
         mu = m.predict(Xe, verbose=0)[..., None]; var = None
-    elif kind == "InformerGP":
+    elif kind.startswith("InformerGP"):
         f = tf.function(lambda a, b: m.forward([a, b], training=False, sample=True)[:2])
         ms, vs = [], []
         for _ in range(n_mc):          # sampling z dari posterior GP (sama dengan predict_mc)

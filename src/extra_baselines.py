@@ -37,10 +37,12 @@ os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from exp import *                     # load, build_data, time_feats, metrics, reset_seed, T1, T2, T3, PRED_LEN, BATCH
 from tensorflow.keras.layers import GRU, Input, Reshape, Lambda, Concatenate
+import dataset
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data", "PasutTJP.xlsx")
-OUT = os.path.join(ROOT, "results", "extra")
+DATA = dataset.PATH                                    # IGP_DATASET=2064 (default) or 2025
+OUT = os.environ.get("IGP_EXTRA_OUT", os.path.join(ROOT, "results", "extra"))
+GPR_STRIDE = 4 if dataset.DATASET == "2025" else 1     # exact GP: every 4th training window for the 8,753-h record
 TUNE = os.path.join(OUT, "tune.jsonl")
 FINAL = os.path.join(OUT, "final")
 SEEDS = range(41, 51)
@@ -303,7 +305,7 @@ def gpr_run(z, tk, P, fit_split, eval_split, n_restarts=2):
     tf_ = time_feats(len(z), tk)
     rng = {"train": (0, T1), "val": (T1, T2), "test": (T2, T3), "trval": (0, T2)}
     st = lambda k: np.arange(max(rng[k][0], P), rng[k][1] - PRED_LEN + 1)
-    sf, se = st(fit_split), st(eval_split)
+    sf, se = st(fit_split)[::GPR_STRIDE], st(eval_split)
     MU, VAR = [], []
     for h in range(PRED_LEN):
         k = ConstantKernel(1.0) * RBF(length_scale=np.sqrt(P)) + WhiteKernel(1e-2)
@@ -332,11 +334,13 @@ def gpr(grid=dict(P=[24, 48], time=["none", "tide"])):
 
 # ------------------------------------------------------------------ SARIMA (deterministic)
 def sarima_forecasts(params, order, sorder, z, starts):
+    """Fixed parameters; the 24-h forecast from origin s uses only the observations before s
+    (dynamic prediction from s on a Kalman filter run over the series)."""
     from statsmodels.tsa.statespace.sarimax import SARIMAX
+    r = SARIMAX(z[:starts[-1] + PRED_LEN, 0], order=order, seasonal_order=sorder).filter(params)
     MU, VAR = [], []
     for s in starts:
-        r = SARIMAX(z[:s, 0], order=order, seasonal_order=sorder).filter(params)
-        f = r.get_forecast(PRED_LEN)
+        f = r.get_prediction(start=s, end=s + PRED_LEN - 1, dynamic=True)
         MU.append(f.predicted_mean); VAR.append(f.var_pred_mean)
     Y = np.stack([z[s:s + PRED_LEN, 0] for s in starts])
     return np.asarray(MU)[..., None], np.asarray(VAR)[..., None], Y[..., None]
@@ -371,8 +375,9 @@ def smoke():
         cfg = dict(ARCH, lr=1e-3, patience=10)
         m, h = fit_x(kind, cfg, D, 42, 1)
         mu, var, y = predict_x(kind, m, D, "test")
-        assert mu.shape == y.shape == (209, PRED_LEN, 1), (kind, mu.shape, y.shape)
-        assert len(starts_x(kind, D, "test")) == 209
+        n_test = dataset.TEST_N - PRED_LEN + 1
+        assert mu.shape == y.shape == (n_test, PRED_LEN, 1), (kind, mu.shape, y.shape)
+        assert len(starts_x(kind, D, "test")) == n_test
         print(kind, "ok", {k: round(v, 4) for k, v in metrics(y, mu, var, sc).items()}, flush=True)
     mu, var, y, se = gpr_run(z, "none", 24, "train", "val", n_restarts=0)
     print("GPR ok", mu.shape, round(metrics(y, mu, var, sc)["RMSE"], 4))

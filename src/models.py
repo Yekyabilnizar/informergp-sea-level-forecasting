@@ -262,14 +262,18 @@ class Informer(tf.keras.Model):
 
 class GPPriorLayer(tf.keras.layers.Layer):
     def __init__(self, seq_len, d_model, d_z=16, period_init=12.42,
-                 lp_init=1.0, ls_init=24.0, jitter=5e-2, period2_init=None):
+                 lp_init=1.0, ls_init=24.0, jitter=5e-2, period2_init=None,
+                 kernel="per+se", learn_period=True):
         super().__init__()
+        assert kernel in ("per+se", "per", "se")
+        self.kernel = kernel                                    # kernel sensitivity: per+se (default), per, se
         self.two_periods = period2_init is not None
         self.seq_len, self.d_z, self.jitter = seq_len, d_z, jitter
         inv_sp = lambda v: float(np.log(np.expm1(v)))          # invers softplus
-        def w(name, v):
-            return self.add_weight(name=name, shape=(), initializer=tf.constant_initializer(inv_sp(v)))
-        self.raw_period = w("raw_period", period_init)          # p
+        def w(name, v, trainable=True):
+            return self.add_weight(name=name, shape=(), initializer=tf.constant_initializer(inv_sp(v)),
+                                   trainable=trainable)
+        self.raw_period = w("raw_period", period_init, learn_period)   # p (fixed when learn_period=False)
         self.raw_lp     = w("raw_lp", lp_init)                  # l_p
         self.raw_ls     = w("raw_ls", ls_init)                  # l_s
         self.raw_ap     = w("raw_ap", 0.8)                      # a_p
@@ -297,7 +301,8 @@ class GPPriorLayer(tf.keras.layers.Layer):
         if self.two_periods:
             k_per = k_per + p["amp_per2"]**2 * tf.exp(-2.0 * tf.sin(np.pi * tau / p["period2"])**2 / p["l_per2"]**2)
         k_se  = p["amp_se"]**2 * tf.exp(-tau**2 / (2.0 * p["l_se"]**2))
-        return k_per + k_se + self.jitter * tf.eye(self.seq_len)
+        K = {"per+se": k_per + k_se, "per": k_per, "se": k_se}[self.kernel]
+        return K + self.jitter * tf.eye(self.seq_len)
 
     def call(self, H, sample=False):
         K  = self.kernel_matrix()
@@ -326,7 +331,7 @@ class GPPriorLayer(tf.keras.layers.Layer):
 class InformerGP(tf.keras.Model):
     def __init__(self, c_in, c_out, seq_len, pred_len, d_model=64, n_heads=4,
                  e_layers=2, d_layers=1, kl_weight=1e-3, d_z=16, period_init=12.42,
-                 period2_init=None, use_gp=True, head="gauss", beta=0.0):
+                 period2_init=None, use_gp=True, head="gauss", beta=0.0, kernel="per+se", learn_period=True):
         super().__init__()
         self.pred_len, self.kl_weight = pred_len, kl_weight
         # beta-NLL (Seitzer et al., 2022): each point's NLL is weighted by stop_gradient(var**beta).
@@ -340,7 +345,7 @@ class InformerGP(tf.keras.Model):
             for _ in range(e_layers)])
         if use_gp:
             self.gp_prior = GPPriorLayer(seq_len, d_model, d_z, period_init=period_init,
-                                         period2_init=period2_init)
+                                         period2_init=period2_init, kernel=kernel, learn_period=learn_period)
         self.decoder = Decoder([
             DecoderLayer(AttentionLayer(FullAttention(True), d_model, n_heads),
                          AttentionLayer(FullAttention(False), d_model, n_heads), d_model)
