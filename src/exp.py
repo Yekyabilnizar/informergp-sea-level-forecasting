@@ -13,7 +13,7 @@ from sklearn.preprocessing import StandardScaler
 from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.callbacks import EarlyStopping
 from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import LSTM, Dense, Dropout, Bidirectional
+from tensorflow.keras.layers import LSTM, Dense, Dropout
 from tensorflow.keras.initializers import Orthogonal, GlorotNormal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -86,8 +86,8 @@ def build_informer(c_in, L, cfg, use_gp, head):
 def build_lstm(c_in, L, cfg):
     m = Sequential([tf.keras.Input(shape=(L, c_in))])
     for i in range(cfg["n_layers"]):
-        m.add(Bidirectional(LSTM(cfg["d_model"], return_sequences=i < cfg["n_layers"] - 1,
-                                 kernel_initializer=Orthogonal(), recurrent_initializer=Orthogonal())))
+        m.add(LSTM(cfg["d_model"], return_sequences=i < cfg["n_layers"] - 1,     # LSTM satu arah (bukan BiLSTM)
+                   kernel_initializer=Orthogonal(), recurrent_initializer=Orthogonal()))
         m.add(Dropout(cfg["dropout"]))
     m.add(Dense(PRED_LEN, kernel_initializer=GlorotNormal()))
     m.compile(optimizer=Adam(cfg["lr"]), loss="mse")
