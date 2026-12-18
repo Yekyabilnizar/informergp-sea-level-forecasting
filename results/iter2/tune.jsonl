@@ -44,3 +44,5 @@
 {"kind": "LSTM", "L": 168, "time": "none", "target": "sdiff", "lr": 0.001, "best_epoch": 29, "beta": null, "max_epochs": 150, "val": {"RMSE": 0.01630420148128099, "MAE": 0.013157743984751362, "MAPE": 0.7660822107956237}, "secs": 404}
 {"kind": "LSTM", "L": 168, "time": "tide", "target": "raw", "lr": 0.0001, "best_epoch": 64, "beta": null, "max_epochs": 150, "val": {"RMSE": 0.05979818072195056, "MAE": 0.04717145149926815, "MAPE": 2.729444315772582}, "secs": 693}
 {"kind": "LSTM", "L": 168, "time": "tide", "target": "raw", "lr": 0.001, "best_epoch": 15, "beta": null, "max_epochs": 150, "val": {"RMSE": 0.03786986987341041, "MAE": 0.030406327927900063, "MAPE": 1.7740747483333046}, "secs": 251}
+{"kind": "LSTM", "L": 168, "time": "tide", "target": "sdiff", "lr": 0.0001, "best_epoch": 29, "beta": null, "max_epochs": 150, "val": {"RMSE": 0.030298211945130233, "MAE": 0.024782317269978614, "MAPE": 1.416061740970147}, "secs": 390}
+{"kind": "LSTM", "L": 168, "time": "tide", "target": "sdiff", "lr": 0.001, "best_epoch": 27, "beta": null, "max_epochs": 150, "val": {"RMSE": 0.011439388905052927, "MAE": 0.009112943082914245, "MAPE": 0.5275331442720471}, "secs": 352}
