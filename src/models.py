@@ -335,6 +335,10 @@ class InformerGP(tf.keras.Model):
         self.ar_highway = ar_highway
         if ar_highway:
             self.ar = tf.keras.layers.Dense(pred_len)
+            # ReZero-style gate (Bachlechner et al., 2021): the Informer branch starts at zero weight,
+            # so training starts from the linear AR model and adds the branch only where it helps.
+            self.branch_gate = self.add_weight(name="branch_gate", shape=(),
+                                               initializer="zeros") if ar_highway == "gated" else None
         # loss_mode="nll": Gaussian NLL for mean and variance together (iterations 1-2).
         # loss_mode="decoupled": the mean is fitted with MSE; the variance head is fitted with the NLL
         # of stop_gradient(mean), so a large predicted variance cannot hide errors of the mean
@@ -374,6 +378,8 @@ class InformerGP(tf.keras.Model):
         dec_pred = dec_out[:, -self.pred_len:]
         mean = self.out_proj(dec_pred)
         if self.ar_highway:
+            if self.branch_gate is not None:
+                mean = self.branch_gate * mean
             mean = mean + self.ar(x_enc[..., 0])[..., None]
         logvar = tf.clip_by_value(self.logvar_proj(dec_pred), -7.0, 5.0)
         return mean, logvar, kl, mu_z, log_s
