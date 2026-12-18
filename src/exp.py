@@ -112,7 +112,7 @@ def fit(kind, cfg, D, seed, epochs, use_val=True):
     else:
         xs = lambda k: [D[k][0], D[k][1]]; ys = lambda k: D[k][2]
     if use_val:
-        es = EarlyStopping(monitor=cfg.get("monitor", "val_loss"), patience=cfg["patience"],
+        es = EarlyStopping(monitor=cfg.get("monitor", "val_loss"), mode="min", patience=cfg["patience"],
                            restore_best_weights=True)
         h = m.fit(xs("train"), ys("train"), validation_data=(xs("val"), ys("val")),
                   epochs=epochs, batch_size=BATCH, verbose=0, callbacks=[es])
