@@ -38,6 +38,7 @@ The protocol is fixed before the test set is used.
 | File | Content |
 |---|---|
 | `notebooks/Kajian_Empiris_GPprior_original.ipynb` | Original notebook (first submission), with outputs |
+| `notebooks/Kajian_Empiris_GPprior_revised.ipynb` | Revised notebook: list of changes, data exploration, GP formulation, protocol, tuning, 10-seed results, tests and diagnostics, with outputs |
 | `notebooks/Extra_baselines.ipynb` | Additional comparison methods requested by Reviewer A (probabilistic LSTM, DeepAR-style LSTM, GRU, DLinear, GP regression, SARIMA), same protocol; not run yet |
 | `src/extra_baselines.py` | Code for these methods; results go to `results/extra/` |
 | `src/orig_models.py` | Model code extracted from that notebook, unchanged |
