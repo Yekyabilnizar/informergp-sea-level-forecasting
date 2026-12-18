@@ -77,7 +77,8 @@ def build_data(z, L, tkind, target):
 def build_informer(c_in, L, cfg, use_gp, head):
     m = InformerGP(c_in=c_in, c_out=1, seq_len=L, pred_len=PRED_LEN, d_model=cfg["d_model"],
                    n_heads=cfg["n_heads"], e_layers=cfg["e_layers"], d_layers=1,
-                   kl_weight=1e-3, period2_init=cfg.get("period2"), use_gp=use_gp, head=head)
+                   kl_weight=1e-3, period2_init=cfg.get("period2"), use_gp=use_gp, head=head,
+                   beta=cfg.get("beta", 0.0))
     m.compile(optimizer=Adam(cfg["lr"]), jit_compile=True)
     return m
 

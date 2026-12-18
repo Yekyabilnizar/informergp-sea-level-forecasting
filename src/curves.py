@@ -20,7 +20,7 @@ for kind in ["InformerGP", "Informer-G", "Informer", "LSTM"]:
         continue
     b = best[kind]
     D = build_data(z, b["L"], b["time"], b["target"])
-    cfg = dict(ARCH.get(kind, ARCH_INF), lr=b["lr"], patience=10)
-    m, hist = fit(kind, cfg, D, 42, 80, use_val=True)
+    cfg = dict(ARCH.get(kind, ARCH_INF), lr=b["lr"], patience=10, beta=b.get("beta") or 0.0)
+    m, hist = fit(kind, cfg, D, 42, b.get("max_epochs", 80), use_val=True)
     json.dump({k: [float(v) for v in vals] for k, vals in hist.items()}, open(f, "w"))
     print(kind, "epochs", len(hist["loss"]), flush=True)

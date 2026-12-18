@@ -326,9 +326,12 @@ class GPPriorLayer(tf.keras.layers.Layer):
 class InformerGP(tf.keras.Model):
     def __init__(self, c_in, c_out, seq_len, pred_len, d_model=64, n_heads=4,
                  e_layers=2, d_layers=1, kl_weight=1e-3, d_z=16, period_init=12.42,
-                 period2_init=None, use_gp=True, head="gauss"):
+                 period2_init=None, use_gp=True, head="gauss", beta=0.0):
         super().__init__()
         self.pred_len, self.kl_weight = pred_len, kl_weight
+        # beta-NLL (Seitzer et al., 2022): each point's NLL is weighted by stop_gradient(var**beta).
+        # beta = 0 gives the ordinary Gaussian NLL (iteration 1); beta = 0.5 is used in iteration 2.
+        self.beta = float(beta)
         self.use_gp, self.head = use_gp, head          # [BARU] untuk ablasi
         self.enc_emb = DataEmbedding(c_in, d_model)
         self.dec_emb = DataEmbedding(c_in, d_model)
@@ -370,8 +373,12 @@ class InformerGP(tf.keras.Model):
         if self.head == "mse":                          # Informer deterministik (baseline)
             mse = tf.reduce_mean(tf.square(y - mean))
             return mse, mse
-        nll = 0.5 * tf.reduce_mean(tf.math.log(2.0 * np.pi) + logvar
-                                   + tf.square(y - mean) / (tf.exp(logvar) + 1e-6))
+        nll_pt = 0.5 * (tf.math.log(2.0 * np.pi) + logvar
+                        + tf.square(y - mean) / (tf.exp(logvar) + 1e-6))
+        nll = tf.reduce_mean(nll_pt)
+        if self.beta > 0:
+            w = tf.stop_gradient(tf.exp(self.beta * logvar))
+            return tf.reduce_mean(w * nll_pt) + self.kl_weight * kl, nll
         return nll + self.kl_weight * kl, nll
 
     def train_step(self, data):
