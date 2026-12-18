@@ -154,7 +154,10 @@ if "InformerGP" in runs:
         if k in per_seed:
             for c in ("RMSE", "CRPS"):
                 if c in per_seed[k] and c in per_seed["InformerGP"]:
-                    a, b_ = per_seed["InformerGP"][c], per_seed[k][c].reindex(per_seed["InformerGP"].index)
+                    common = per_seed["InformerGP"].index.intersection(per_seed[k].index)
+                    a, b_ = per_seed["InformerGP"][c].loc[common], per_seed[k][c].loc[common]
+                    if len(common) < 2:
+                        continue
                     w = stats.wilcoxon(a, b_, zero_method="wilcox", alternative="two-sided", method="exact")
                     zst = stats.norm.isf(w.pvalue / 2) * np.sign(np.median(a - b_))
                     row[f"Wilcoxon p ({c})"] = w.pvalue
@@ -162,8 +165,11 @@ if "InformerGP" in runs:
                     row[f"wins ({c})"] = f"{int(np.sum(a < b_))}/{len(a)}"
         # DM per seed (each InformerGP run against the competitor run with the same seed, or the baseline)
         dms = []
-        for i, r in enumerate(runs["InformerGP"]):
-            other = runs[k][i]["mu"] if k in runs else base[k]["mu"]
+        by_seed = {q["seed"]: q for q in runs[k]} if k in runs else {}
+        for r in runs["InformerGP"]:
+            if k in runs and r["seed"] not in by_seed:
+                continue  # pair runs by seed only
+            other = by_seed[r["seed"]]["mu"] if k in runs else base[k]["mu"]
             dms.append(dm_test(np.mean((r["mu"] - Y) ** 2, 1), np.mean((other - Y) ** 2, 1), H - 1))
         dms = np.array(dms)
         row["DM per seed: median stat"] = float(np.median(dms[:, 0]))
