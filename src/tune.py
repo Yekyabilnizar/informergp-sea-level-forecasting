@@ -19,13 +19,17 @@ done = set()
 if os.path.exists(out):                                   # lanjutkan dari konfigurasi yang sudah selesai
     for l in open(out):
         r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
-for L, tk, tg, lr in itertools.product(*grid.values()):
+PART = os.environ.get("TUNE_PART")                      # "i/n": this worker takes every n-th configuration
+for j, (L, tk, tg, lr) in enumerate(itertools.product(*grid.values())):
     if (kind, L, tk, tg, lr) in done:
+        continue
+    if PART and j % int(PART.split("/")[1]) != int(PART.split("/")[0]):
         continue
     D = build_data(z, L, tk, tg)
     cfg = dict(ARCH[kind], lr=lr, patience=10, beta=BETA)
     t = time.time()
-    m, h = fit(kind, cfg, D, 42, MAX_EP)
+    ck = f"{out}.ckpt/{kind}_L{L}_{tk}_{tg}_{lr}"
+    m, h = fit(kind, cfg, D, 42, MAX_EP, ckpt=ck)
     mu, var, y = predict(kind, m, D, "val", n_mc=10)
     best_ep = int(np.argmin(h["val_loss"])) + 1
     rec = dict(kind=kind, L=L, time=tk, target=tg, lr=lr, best_epoch=best_ep,
@@ -33,3 +37,4 @@ for L, tk, tg, lr in itertools.product(*grid.values()):
                val=metrics(y, mu, var, sc), secs=round(time.time() - t))
     print(json.dumps(rec), flush=True)
     open(out, "a").write(json.dumps(rec) + "\n")
+    import shutil; shutil.rmtree(ck, ignore_errors=True)

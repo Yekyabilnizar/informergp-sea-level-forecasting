@@ -15,13 +15,14 @@ best = json.load(open(sel))
 ARCH = {"LSTM": dict(n_layers=3, d_model=64, dropout=0.01),
         "BiLSTM": dict(n_layers=3, d_model=64, dropout=0.01)}
 ARCH_INF = dict(d_model=64, n_heads=2, e_layers=4)
-for kind in ["InformerGP", "Informer-G", "Informer", "LSTM", "BiLSTM"]:
+KINDS_C = sys.argv[4].split(",") if len(sys.argv) > 4 else ["InformerGP", "Informer-G", "Informer", "LSTM", "BiLSTM"]
+for kind in KINDS_C:
     f = f"{outdir}/{kind}.json"
     if os.path.exists(f) or kind not in best:
         continue
     b = best[kind]
     D = build_data(z, b["L"], b["time"], b["target"])
     cfg = dict(ARCH.get(kind, ARCH_INF), lr=b["lr"], patience=10, beta=b.get("beta") or 0.0)
-    m, hist = fit(kind, cfg, D, 42, b.get("max_epochs", 80), use_val=True)
+    m, hist = fit(kind, cfg, D, 42, b.get("max_epochs", 80), use_val=True, ckpt=f"{outdir}/ckpt/{kind}")
     json.dump({k: [float(v) for v in vals] for k, vals in hist.items()}, open(f, "w"))
     print(kind, "epochs", len(hist["loss"]), flush=True)

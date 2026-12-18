@@ -35,9 +35,10 @@ usage
 import os, sys, json, time, itertools
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from exp import *                     # load, build_data, time_feats, metrics, reset_seed, T1, T2, T3, PRED_LEN, BATCH
+from exp import *                     # keras_fit, _save_arrays, _load_arrays, _write_json, load, build_data, time_feats, metrics, reset_seed, T1, T2, T3, PRED_LEN, BATCH
 from tensorflow.keras.layers import GRU, Input, Reshape, Lambda, Concatenate
 import dataset
+from exp import _save_arrays, _load_arrays, _write_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = dataset.PATH                                    # IGP_DATASET=2064 (default) or 2025
@@ -131,10 +132,11 @@ def deepar_data(z, L, tkind):
     return D
 
 
-def deepar_fit(cfg, D, seed, epochs, use_val=True):
+def deepar_fit(cfg, D, seed, epochs, use_val=True, ckpt=None):
     reset_seed(seed)
     m = DeepAR(cfg)
     opt = Adam(cfg["lr"])
+    m(D["train"][0][:2]); opt.build(m.trainable_variables)
 
     def loss_fn(x, y, training):
         out = m(x, training=training)
@@ -152,8 +154,19 @@ def deepar_fit(cfg, D, seed, epochs, use_val=True):
     tr = "train" if use_val else "trval"
     X, Y, _ = D[tr]
     hist, best, best_w, wait = {"loss": [], "val_loss": []}, np.inf, None, 0
-    rng = np.random.default_rng(seed)
-    for ep in range(epochs):
+    start, stopped = 0, False
+    if ckpt:
+        os.makedirs(ckpt, exist_ok=True)
+        if os.path.exists(f"{ckpt}/state.json"):
+            st = json.load(open(f"{ckpt}/state.json"))
+            m.set_weights(_load_arrays(f"{ckpt}/cur.npz"))
+            for v, a in zip(opt.variables, _load_arrays(f"{ckpt}/opt.npz")):
+                v.assign(a)
+            hist, best, wait, start, stopped = st["hist"], st["best"], st["wait"], st["epoch"] + 1, st["stopped"]
+            if os.path.exists(f"{ckpt}/best.npz"):
+                best_w = _load_arrays(f"{ckpt}/best.npz")
+    for ep in range(start, epochs if not stopped else start):
+        rng = np.random.default_rng([seed, ep])
         idx = rng.permutation(len(X))
         ls = [float(train_step(X[idx[i:i + BATCH]], Y[idx[i:i + BATCH]])) for i in range(0, len(X), BATCH)]
         hist["loss"].append(float(np.mean(ls)))
@@ -162,14 +175,21 @@ def deepar_fit(cfg, D, seed, epochs, use_val=True):
             hist["val_loss"].append(vl)
             if vl < best:
                 best, best_w, wait = vl, m.get_weights(), 0
+                if ckpt:
+                    _save_arrays(f"{ckpt}/best.npz", best_w)
             else:
                 wait += 1
-                if wait >= cfg["patience"]:
-                    break
+                stopped = wait >= cfg["patience"]
+        if ckpt:
+            _save_arrays(f"{ckpt}/cur.npz", m.get_weights())
+            _save_arrays(f"{ckpt}/opt.npz", [v.numpy() for v in opt.variables])
+            _write_json(f"{ckpt}/state.json", dict(epoch=ep, best=best, wait=wait, hist=hist, stopped=stopped))
+        if stopped:
+            break
     if use_val and best_w is not None:
         m.set_weights(best_w)
     if not use_val:
-        hist.pop("val_loss")
+        hist.pop("val_loss", None)
     return m, hist
 
 
@@ -197,20 +217,18 @@ KINDS_X = {"ProbLSTM": lambda c, L, cfg: build_rnn(c, L, cfg, LSTM, prob=True),
            "DLinear": build_dlinear}
 
 
-def fit_x(kind, cfg, D, seed, epochs, use_val=True):
+def fit_x(kind, cfg, D, seed, epochs, use_val=True, ckpt=None):
     if kind == "DeepAR":
-        return deepar_fit(cfg, D, seed, epochs, use_val)
+        return deepar_fit(cfg, D, seed, epochs, use_val, ckpt)
     reset_seed(seed)
     Xe = D["train"][0]
     m = KINDS_X[kind](Xe.shape[-1], Xe.shape[1], cfg)
     y = lambda k: D[k][2][..., 0]
     if use_val:
-        es = EarlyStopping(monitor="val_loss", patience=cfg["patience"], restore_best_weights=True)
-        h = m.fit(D["train"][0], y("train"), validation_data=(D["val"][0], y("val")),
-                  epochs=epochs, batch_size=BATCH, verbose=0, callbacks=[es])
+        h = keras_fit(m, D["train"][0], y("train"), (D["val"][0], y("val")), epochs, cfg["patience"], ckpt)
     else:
-        h = m.fit(D["trval"][0], y("trval"), epochs=epochs, batch_size=BATCH, verbose=0)
-    return m, h.history
+        h = keras_fit(m, D["trval"][0], y("trval"), None, epochs, cfg["patience"], ckpt)
+    return m, h
 
 
 def predict_x(kind, m, D, split):
@@ -255,20 +273,25 @@ def tune(kind, max_ep=150, grid=GRID):
     if os.path.exists(TUNE):
         for l in open(TUNE):
             r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
-    for L, tk, tg, lr in itertools.product(*grid.values()):
+    part = os.environ.get("TUNE_PART")               # "i/n": this worker takes every n-th configuration
+    for j, (L, tk, tg, lr) in enumerate(itertools.product(*grid.values())):
         if kind == "DeepAR" and tg != "raw":      # DeepAR models the level autoregressively
             continue
         if (kind, L, tk, tg, lr) in done:
             continue
+        if part and j % int(part.split("/")[1]) != int(part.split("/")[0]):
+            continue
         D = data_x(kind, z, L, tk, tg)
         cfg = dict(ARCH, lr=lr, patience=10)
         t = time.time()
-        m, h = fit_x(kind, cfg, D, 42, max_ep)
+        ck = f"{OUT}/ckpt/tune_{kind}_L{L}_{tk}_{tg}_{lr}"
+        m, h = fit_x(kind, cfg, D, 42, max_ep, ckpt=ck)
         mu, var, y = predict_x(kind, m, D, "val")
         rec = dict(kind=kind, L=L, time=tk, target=tg, lr=lr, best_epoch=int(np.argmin(h["val_loss"])) + 1,
                    max_epochs=max_ep, val=metrics(y, mu, var, sc), secs=round(time.time() - t))
         print(json.dumps(rec), flush=True)
         open(TUNE, "a").write(json.dumps(rec) + "\n")
+        import shutil; shutil.rmtree(ck, ignore_errors=True)
 
 
 def selected(kind):
@@ -288,9 +311,11 @@ def final(kind, seeds=SEEDS):
         if os.path.exists(f"{FINAL}/{kind}_seed{seed}.npz"):
             continue
         t = time.time()
-        m, hist = fit_x(kind, cfg, D, seed, b["best_epoch"], use_val=False)
+        ck = f"{OUT}/ckpt/final_{kind}_seed{seed}"
+        m, hist = fit_x(kind, cfg, D, seed, b["best_epoch"], use_val=False, ckpt=ck)
         mu, var, y = predict_x(kind, m, D, "test")
         save(kind, seed, mu, var, y, starts_x(kind, D, "test"), sc, time.time() - t, hist)
+        import shutil; shutil.rmtree(ck, ignore_errors=True)
 
 
 # ------------------------------------------------------------------ GP regression (deterministic)
@@ -392,7 +417,7 @@ if __name__ == "__main__":
     if cmd == "tune":
         tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
     elif cmd == "final":
-        final(sys.argv[2])
+        final(sys.argv[2], [int(v) for v in sys.argv[3].split(",")] if len(sys.argv) > 3 else SEEDS)
     elif cmd == "gpr":
         gpr()
     elif cmd == "sarima":

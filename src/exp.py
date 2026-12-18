@@ -109,7 +109,84 @@ KINDS = {  # nama -> (builder, probabilistik?)
 }
 
 
-def fit(kind, cfg, D, seed, epochs, use_val=True):
+class _Resumable(tf.keras.callbacks.Callback):
+    """Early stopping on val_loss (restore best weights) plus a checkpoint after every epoch,
+    so a run stopped by the compute environment continues from its last finished epoch."""
+
+    def __init__(s, path, patience, use_val, state=None):
+        super().__init__()
+        s.path, s.patience, s.use_val = path, patience, use_val
+        st = state or {}
+        s.best, s.wait, s.hist = st.get("best", np.inf), st.get("wait", 0), st.get("hist", {})
+
+    def on_epoch_end(s, epoch, logs=None):
+        for k, v in (logs or {}).items():
+            s.hist.setdefault(k, []).append(float(v))
+        stop = False
+        if s.use_val:
+            v = float(logs["val_loss"])
+            if v < s.best:
+                s.best, s.wait = v, 0
+                if s.path:
+                    _save_arrays(f"{s.path}/best.npz", s.model.get_weights())
+                else:
+                    s.best_w = s.model.get_weights()
+            else:
+                s.wait += 1
+                stop = s.wait >= s.patience
+            if stop:
+                s.model.stop_training = True
+        if s.path:
+            _save_arrays(f"{s.path}/cur.npz", s.model.get_weights())
+            _save_arrays(f"{s.path}/opt.npz", [v.numpy() for v in s.model.optimizer.variables])
+            _write_json(f"{s.path}/state.json", dict(epoch=epoch, best=s.best, wait=s.wait, hist=s.hist, stopped=stop))
+
+
+def _save_arrays(f, arrs):
+    np.savez(f + ".tmp.npz", *arrs)
+    os.replace(f + ".tmp.npz", f)
+
+
+def _load_arrays(f):
+    z = np.load(f)
+    return [z[f"arr_{i}"] for i in range(len(z.files))]
+
+
+def _write_json(f, obj):
+    json.dump(obj, open(f + ".tmp", "w"))
+    os.replace(f + ".tmp", f)
+
+
+def keras_fit(m, x, y, val, epochs, patience, ckpt=None, batch_size=None):
+    """model.fit with early stopping (val given) or a fixed number of epochs (val None), resumable via ckpt dir."""
+    use_val = val is not None
+    state = None
+    if ckpt:
+        os.makedirs(ckpt, exist_ok=True)
+        if os.path.exists(f"{ckpt}/state.json"):
+            state = json.load(open(f"{ckpt}/state.json"))
+    xb = [a[:2] for a in x] if isinstance(x, list) else x[:2]
+    m(xb)                                            # build the model
+    m.optimizer.build(m.trainable_variables)         # build the optimizer state
+    start = 0
+    if state:
+        m.set_weights(_load_arrays(f"{ckpt}/cur.npz"))
+        for v, a in zip(m.optimizer.variables, _load_arrays(f"{ckpt}/opt.npz")):
+            v.assign(a)
+        start = state["epoch"] + 1
+    cb = _Resumable(ckpt, patience, use_val, state)
+    if not (state and state.get("stopped")) and start < epochs:
+        m.fit(x, y, validation_data=val, epochs=epochs, initial_epoch=start, batch_size=batch_size or BATCH,
+              verbose=0, callbacks=[cb])
+    if use_val:                                      # weights of the best validation epoch
+        if ckpt and os.path.exists(f"{ckpt}/best.npz"):
+            m.set_weights(_load_arrays(f"{ckpt}/best.npz"))
+        elif hasattr(cb, "best_w"):
+            m.set_weights(cb.best_w)
+    return cb.hist
+
+
+def fit(kind, cfg, D, seed, epochs, use_val=True, ckpt=None):
     reset_seed(seed)
     c_in = D["train"][0].shape[-1]
     L = D["train"][0].shape[1]
@@ -119,12 +196,10 @@ def fit(kind, cfg, D, seed, epochs, use_val=True):
     else:
         xs = lambda k: [D[k][0], D[k][1]]; ys = lambda k: D[k][2]
     if use_val:
-        es = EarlyStopping(monitor="val_loss", patience=cfg["patience"], restore_best_weights=True)
-        h = m.fit(xs("train"), ys("train"), validation_data=(xs("val"), ys("val")),
-                  epochs=epochs, batch_size=BATCH, verbose=0, callbacks=[es])
+        hist = keras_fit(m, xs("train"), ys("train"), (xs("val"), ys("val")), epochs, cfg["patience"], ckpt)
     else:
-        h = m.fit(xs("trval"), ys("trval"), epochs=epochs, batch_size=BATCH, verbose=0)
-    return m, h.history
+        hist = keras_fit(m, xs("trval"), ys("trval"), None, epochs, cfg["patience"], ckpt)
+    return m, hist
 
 
 def predict(kind, m, D, split, n_mc=30):
