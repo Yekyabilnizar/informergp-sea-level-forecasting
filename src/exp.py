@@ -83,11 +83,13 @@ def build_informer(c_in, L, cfg, use_gp, head):
     return m
 
 
-def build_lstm(c_in, L, cfg):
+def build_lstm(c_in, L, cfg, bidirectional=False):
+    """Stacked LSTM. bidirectional=True gives the BiLSTM of the original notebook."""
     m = Sequential([tf.keras.Input(shape=(L, c_in))])
     for i in range(cfg["n_layers"]):
-        m.add(Bidirectional(LSTM(cfg["d_model"], return_sequences=i < cfg["n_layers"] - 1,
-                                 kernel_initializer=Orthogonal(), recurrent_initializer=Orthogonal())))
+        layer = LSTM(cfg["d_model"], return_sequences=i < cfg["n_layers"] - 1,
+                     kernel_initializer=Orthogonal(), recurrent_initializer=Orthogonal())
+        m.add(Bidirectional(layer) if bidirectional else layer)
         m.add(Dropout(cfg["dropout"]))
     m.add(Dense(PRED_LEN, kernel_initializer=GlorotNormal()))
     m.compile(optimizer=Adam(cfg["lr"]), loss="mse")
@@ -98,7 +100,8 @@ KINDS = {  # nama -> (builder, probabilistik?)
     "InformerGP":  lambda c, L, cfg: build_informer(c, L, cfg, True, "gauss"),
     "Informer-G":  lambda c, L, cfg: build_informer(c, L, cfg, False, "gauss"),   # Informer + Gaussian head
     "Informer":    lambda c, L, cfg: build_informer(c, L, cfg, False, "mse"),     # Informer deterministik
-    "LSTM":        build_lstm,
+    "LSTM":        build_lstm,                                                     # standard (unidirectional) LSTM
+    "BiLSTM":      lambda c, L, cfg: build_lstm(c, L, cfg, bidirectional=True),   # original notebook
 }
 
 
@@ -107,7 +110,7 @@ def fit(kind, cfg, D, seed, epochs, use_val=True):
     c_in = D["train"][0].shape[-1]
     L = D["train"][0].shape[1]
     m = KINDS[kind](c_in, L, cfg)
-    if kind == "LSTM":
+    if kind in ("LSTM", "BiLSTM"):
         xs = lambda k: D[k][0]; ys = lambda k: D[k][2][..., 0]
     else:
         xs = lambda k: [D[k][0], D[k][1]]; ys = lambda k: D[k][2]
@@ -122,7 +125,7 @@ def fit(kind, cfg, D, seed, epochs, use_val=True):
 
 def predict(kind, m, D, split, n_mc=30):
     Xe, Xd, Y, B, S = D[split]
-    if kind == "LSTM":
+    if kind in ("LSTM", "BiLSTM"):
         mu = m.predict(Xe, verbose=0)[..., None]; var = None
     elif kind == "InformerGP":
         f = tf.function(lambda a, b: m.forward([a, b], training=False, sample=True)[:2])

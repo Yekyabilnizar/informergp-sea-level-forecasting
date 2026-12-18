@@ -17,12 +17,14 @@ est, sc, z = load(path)
 
 rows = [json.loads(l) for l in open(tune_file)]
 best = {}
-for k in ("InformerGP", "LSTM"):
+for k in ("InformerGP", "LSTM", "BiLSTM"):
     cand = [r for r in rows if r["kind"] == k]
-    best[k] = min(cand, key=lambda r: r["val"]["RMSE"])
+    if cand:
+        best[k] = min(cand, key=lambda r: r["val"]["RMSE"])
 best["Informer-G"] = best["Informer"] = best["InformerGP"]
 json.dump(best, open(f"{outdir}/selected_configs.json", "w"), indent=1)
-ARCH = {"LSTM": dict(n_layers=3, d_model=64, dropout=0.01)}
+ARCH = {"LSTM": dict(n_layers=3, d_model=64, dropout=0.01),
+        "BiLSTM": dict(n_layers=3, d_model=64, dropout=0.01)}
 ARCH_INF = dict(d_model=64, n_heads=2, e_layers=4)
 
 for kind in kinds:

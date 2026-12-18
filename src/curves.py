@@ -12,11 +12,12 @@ path, sel, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(outdir, exist_ok=True)
 est, sc, z = load(path)
 best = json.load(open(sel))
-ARCH = {"LSTM": dict(n_layers=3, d_model=64, dropout=0.01)}
+ARCH = {"LSTM": dict(n_layers=3, d_model=64, dropout=0.01),
+        "BiLSTM": dict(n_layers=3, d_model=64, dropout=0.01)}
 ARCH_INF = dict(d_model=64, n_heads=2, e_layers=4)
-for kind in ["InformerGP", "Informer-G", "Informer", "LSTM"]:
+for kind in ["InformerGP", "Informer-G", "Informer", "LSTM", "BiLSTM"]:
     f = f"{outdir}/{kind}.json"
-    if os.path.exists(f):
+    if os.path.exists(f) or kind not in best:
         continue
     b = best[kind]
     D = build_data(z, b["L"], b["time"], b["target"])

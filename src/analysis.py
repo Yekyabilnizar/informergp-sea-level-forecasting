@@ -17,11 +17,11 @@ path, fdir, cdir, out = sys.argv[1:5]
 os.makedirs(out, exist_ok=True)
 T1, T2, T3, H = 1600, 1832, 2064, 24
 LEVELS = (0.80, 0.90, 0.95)
-MODELS = ["InformerGP", "Informer-G", "Informer", "LSTM"]
+MODELS = ["InformerGP", "Informer-G", "Informer", "LSTM", "BiLSTM"]
 LABEL = {"InformerGP": "InformerGP", "Informer-G": "Informer + Gaussian head", "Informer": "Informer (deterministic)",
-         "LSTM": "BiLSTM", "Naive24": "Seasonal naive (24 h)", "Naive25": "Seasonal naive (25 h)",
+         "LSTM": "LSTM", "BiLSTM": "BiLSTM", "Naive24": "Seasonal naive (24 h)", "Naive25": "Seasonal naive (25 h)",
          "Harmonic": "Harmonic analysis (12 constituents)"}
-COL = {"InformerGP": "#1b6ca8", "Informer-G": "#7a9cc6", "Informer": "#9aa5b1", "LSTM": "#d1495b",
+COL = {"InformerGP": "#1b6ca8", "Informer-G": "#7a9cc6", "Informer": "#9aa5b1", "LSTM": "#d1495b", "BiLSTM": "#8c2f39",
        "Naive24": "#edae49", "Harmonic": "#00798c", "Naive25": "#b08968"}
 
 d = pd.read_excel(path, sheet_name="Hour")

@@ -23,8 +23,8 @@
   },
   "secs": 1259
  },
- "LSTM": {
-  "kind": "LSTM",
+ "BiLSTM": {
+  "kind": "BiLSTM",
   "L": 168,
   "time": "tide",
   "target": "sdiff",
