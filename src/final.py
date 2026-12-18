@@ -29,7 +29,7 @@ for kind in kinds:
     b = best[kind]
     D = build_data(z, b["L"], b["time"], b["target"])
     cfg = dict(ARCH.get(kind, ARCH_INF), lr=b["lr"], patience=10, beta=b.get("beta") or 0.0,
-               loss_mode=b.get("loss_mode") or "nll")
+               loss_mode=b.get("loss_mode") or "nll", ar_highway=b.get("ar_highway") or False)
     for seed in range(41, 51):
         f = f"{outdir}/{kind}_seed{seed}.npz"
         if os.path.exists(f):
