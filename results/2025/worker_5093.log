@@ -3,3 +3,24 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797626784.850877    5094 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797626786.044727    5094 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "InformerGP", "L": 168, "time": "none", "target": "sdiff", "lr": 0.0001, "best_epoch": 1, "beta": 0.5, "max_epochs": 150, "val": {"RMSE": 0.06275970401077066, "MAE": 0.051286116619881895, "MAPE": 2.908774153232632, "NLL": -1.306925094071133, "CRPS": 0.03612823360375746, "PICP80": 0.8871770025839794, "MPIW80": 0.19826982001360394, "PICP90": 0.9602390180878553, "MPIW90": 0.25447655898715554, "PICP95": 0.9869186046511628, "MPIW95": 0.3032275227120999}, "secs": 2155}
+2026-12-18 21:22:24 end tune_InformerGP_10 rc=0
+2026-12-18 21:22:24 start tune_LSTM_10
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797628945.506707    6178 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797628946.705669    6178 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "LSTM", "L": 168, "time": "none", "target": "sdiff", "lr": 0.0001, "best_epoch": 150, "beta": null, "max_epochs": 150, "val": {"RMSE": 0.013119311497846833, "MAE": 0.010447134246456553, "MAPE": 0.5856570886032237}, "secs": 2484}
+2026-12-18 22:03:53 end tune_LSTM_10 rc=0
+2026-12-18 22:03:53 start tune_LSTM_12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797631434.364242   12235 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797631435.430631   12235 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "LSTM", "L": 168, "time": "tide", "target": "raw", "lr": 0.0001, "best_epoch": 29, "beta": null, "max_epochs": 150, "val": {"RMSE": 0.08018308885366486, "MAE": 0.0679372738657342, "MAPE": 3.7728822045697123}, "secs": 594}
+2026-12-18 22:13:51 end tune_LSTM_12 rc=0
+2026-12-18 22:13:51 start tune_InformerGP_13
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797632031.807968   13389 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797632032.773964   13389 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
