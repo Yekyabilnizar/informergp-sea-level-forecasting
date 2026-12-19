@@ -17,3 +17,11 @@ You might also want to scale the data as shown in:
     https://scikit-learn.org/stable/modules/preprocessing.html
   _check_optimize_result("lbfgs", opt_res)
 {"kind": "GPR", "P": 24, "time": "tide", "val": {"RMSE": 0.036039750004512615, "MAE": 0.026403977879084828, "MAPE": 1.4925449626276626, "NLL": -0.7740423841217354, "CRPS": 0.020809204596362138, "PICP80": 0.4314276485788114, "MPIW80": 0.035961034237460984, "PICP90": 0.533204134366925, "MPIW90": 0.046155487757745806, "PICP95": 0.6103359173126615, "MPIW95": 0.05499765584717896}, "secs": 1821}
+{"kind": "GPR", "P": 48, "time": "none", "val": {"RMSE": 0.009012221368553234, "MAE": 0.006743331025883147, "MAPE": 0.3732574464415656, "NLL": -2.671526482898864, "CRPS": 0.005146685595176183, "PICP80": 0.5087855297157623, "MPIW80": 0.011045834807959664, "PICP90": 0.6218669250645995, "MPIW90": 0.014177175491848723, "PICP95": 0.7065245478036176, "MPIW95": 0.0168931465458277}, "secs": 2376}
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/sklearn/gaussian_process/_gpr.py:676: ConvergenceWarning: lbfgs failed to converge after 12 iteration(s) (status=2):
+ABNORMAL: 
+
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  _check_optimize_result("lbfgs", opt_res)
+{"kind": "GPR", "P": 48, "time": "tide", "val": {"RMSE": 0.006268915440835462, "MAE": 0.004901644207716053, "MAPE": 0.26963868161641263, "NLL": -3.5974377113153344, "CRPS": 0.003529966905256642, "PICP80": 0.6484173126614987, "MPIW80": 0.01156298741657342, "PICP90": 0.770639534883721, "MPIW90": 0.014840933679061634, "PICP95": 0.8507751937984496, "MPIW95": 0.017684063208602142}, "secs": 1853}

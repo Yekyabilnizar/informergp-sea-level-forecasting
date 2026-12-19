@@ -3,3 +3,10 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797651493.478828    2835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797651494.471777    2835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "InformerGP", "L": 168, "time": "tide", "target": "raw", "lr": 0.0001, "best_epoch": 98, "beta": 0.5, "max_epochs": 150, "val": {"RMSE": 0.03418321430146829, "MAE": 0.027568407939407874, "MAPE": 1.531358170774951, "NLL": -1.9336844339836863, "CRPS": 0.019514481053402356, "PICP80": 0.7039728682170543, "MPIW80": 0.0738968793216383, "PICP90": 0.8313953488372093, "MPIW90": 0.09484561779684537, "PICP95": 0.9036175710594315, "MPIW95": 0.11301552425537044}, "secs": 5166}
+2026-12-19 05:04:23 end tune_InformerGP_12 rc=0
+2026-12-19 05:04:23 start final_InformerGP_41
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797656664.485931    7291 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797656665.609452    7291 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
