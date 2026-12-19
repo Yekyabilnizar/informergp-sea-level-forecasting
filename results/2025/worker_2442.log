@@ -3,3 +3,19 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797687521.638739    2443 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797687522.750272    2443 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "InformerGP-fixp", "seed": 41, "RMSE": 0.034658673230609324, "MAE": 0.026924101613492842, "MAPE": 1.5536081560077502, "NLL": -1.9675750304693171, "CRPS": 0.019217727876520777, "PICP80": 0.8473514211886305, "MPIW80": 0.09733613471469682, "PICP90": 0.9334625322997416, "MPIW90": 0.1249295764005169, "PICP95": 0.9705103359173126, "MPIW95": 0.14886277194322176, "secs": 1662, "kernel": {"period": 12.420000076293945, "l_per": 0.9959650039672852, "l_se": 23.980384826660156, "amp_per": 0.7946714758872986, "amp_se": 0.49718230962753296}}
+2026-12-19 14:06:28 end final_InformerGP-fixp_41 rc=0
+2026-12-19 14:06:28 start final_InformerGP-fixp_42
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797689188.686983    3516 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797689189.797404    3516 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "InformerGP-fixp", "seed": 42, "RMSE": 0.026624971567594816, "MAE": 0.02076777051554463, "MAPE": 1.1782623153258365, "NLL": -2.2051138263981707, "CRPS": 0.014919650980893671, "PICP80": 0.8641472868217054, "MPIW80": 0.07966823507332392, "PICP90": 0.9427325581395349, "MPIW90": 0.10225307270994771, "PICP95": 0.9757428940568476, "MPIW95": 0.1218420511930243, "secs": 3306, "kernel": {"period": 12.420000076293945, "l_per": 0.9792386293411255, "l_se": 23.95589256286621, "amp_per": 0.7769161462783813, "amp_se": 0.4868970215320587}}
+2026-12-19 15:01:40 end final_InformerGP-fixp_42 rc=0
+2026-12-19 15:01:40 start final_InformerGP-se_44
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797692500.698186    4770 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797692502.358203    4770 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/keras/src/optimizers/base_optimizer.py:867: UserWarning: Gradients do not exist for variables ['gp_prior_layer/raw_period', 'gp_prior_layer/raw_lp', 'gp_prior_layer/raw_ap'] when minimizing the loss. If using `model.compile()`, did you forget to provide a `loss` argument?
+  warnings.warn(

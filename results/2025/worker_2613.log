@@ -3,3 +3,21 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797687582.210304    2614 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797687583.338707    2614 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Informer-G epochs 49
+2026-12-19 14:06:42 end curves_Informer-G rc=0
+2026-12-19 14:06:42 start final_InformerGP-per_43
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797689202.485370    3563 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797689203.642833    3563 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/keras/src/optimizers/base_optimizer.py:867: UserWarning: Gradients do not exist for variables ['gp_prior_layer/raw_ls', 'gp_prior_layer/raw_as'] when minimizing the loss. If using `model.compile()`, did you forget to provide a `loss` argument?
+  warnings.warn(
+{"kind": "InformerGP-per", "seed": 43, "RMSE": 0.03334906129000802, "MAE": 0.027072045909350577, "MAPE": 1.5679723255415445, "NLL": -1.963928413170543, "CRPS": 0.018990542989663007, "PICP80": 0.8789082687338501, "MPIW80": 0.1008857215877008, "PICP90": 0.9535852713178294, "MPIW90": 0.1294854218297711, "PICP95": 0.9839793281653747, "MPIW95": 0.154291396602681, "secs": 3132, "kernel": {"period": 12.406065940856934, "l_per": 1.002000093460083, "l_se": 24.0, "amp_per": 0.800906240940094, "amp_se": 0.5}}
+2026-12-19 14:58:59 end final_InformerGP-per_43 rc=0
+2026-12-19 14:58:59 start final_InformerGP-per_44
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797692339.898595    4706 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797692341.481378    4706 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/keras/src/optimizers/base_optimizer.py:867: UserWarning: Gradients do not exist for variables ['gp_prior_layer/raw_ls', 'gp_prior_layer/raw_as'] when minimizing the loss. If using `model.compile()`, did you forget to provide a `loss` argument?
+  warnings.warn(
