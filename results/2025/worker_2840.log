@@ -3,3 +3,17 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797651496.496929    2841 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797651497.488266    2841 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/sklearn/gaussian_process/_gpr.py:676: ConvergenceWarning: lbfgs failed to converge after 12 iteration(s) (status=2):
+ABNORMAL: 
+
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  _check_optimize_result("lbfgs", opt_res)
+{"kind": "GPR", "P": 24, "time": "none", "val": {"RMSE": 0.031193377480949965, "MAE": 0.02253541475260196, "MAPE": 1.2696071596668408, "NLL": -1.6720677889539601, "CRPS": 0.017068805347738573, "PICP80": 0.5876937984496124, "MPIW80": 0.04370224117580256, "PICP90": 0.6901485788113695, "MPIW90": 0.05609121929742992, "PICP95": 0.7636304909560724, "MPIW95": 0.06683681020034261}, "secs": 1087}
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/sklearn/gaussian_process/_gpr.py:676: ConvergenceWarning: lbfgs failed to converge after 16 iteration(s) (status=2):
+ABNORMAL: 
+
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  _check_optimize_result("lbfgs", opt_res)
+{"kind": "GPR", "P": 24, "time": "tide", "val": {"RMSE": 0.036039750004512615, "MAE": 0.026403977879084828, "MAPE": 1.4925449626276626, "NLL": -0.7740423841217354, "CRPS": 0.020809204596362138, "PICP80": 0.4314276485788114, "MPIW80": 0.035961034237460984, "PICP90": 0.533204134366925, "MPIW90": 0.046155487757745806, "PICP95": 0.6103359173126615, "MPIW95": 0.05499765584717896}, "secs": 1821}
