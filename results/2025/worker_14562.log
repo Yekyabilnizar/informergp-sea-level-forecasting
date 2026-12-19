@@ -3,3 +3,87 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797644285.321514   14563 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797644286.429315   14563 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "LSTM", "L": 168, "time": "tide", "target": "sdiff", "lr": 0.001, "selected_L": 96, "best_epoch": 92, "val": {"RMSE": 0.011240282560949168, "MAE": 0.008447940522870026, "MAPE": 0.46336766992896433}, "secs": 1569}
+2026-12-19 02:04:18 end senslen_LSTM_168 rc=0
+2026-12-19 02:04:18 start xtune_ProbLSTM_4
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797645858.611627   22203 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797645859.687366   22203 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "ProbLSTM", "L": 96, "time": "tide", "target": "raw", "lr": 0.0001, "best_epoch": 19, "max_epochs": 150, "val": {"RMSE": 0.08063955087204304, "MAE": 0.06743985884191177, "MAPE": 3.720448710811866, "NLL": -0.9866824558438021, "CRPS": 0.04762961628398139, "PICP80": 0.6270348837209302, "MPIW80": 0.16058153765064231, "PICP90": 0.7696382428940568, "MPIW90": 0.20610417226080088, "PICP95": 0.8647286821705427, "MPIW95": 0.24558826881349413}, "secs": 213}
+2026-12-19 02:07:55 end xtune_ProbLSTM_4 rc=0
+2026-12-19 02:07:55 start xtune_ProbLSTM_6
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797646075.872411   23609 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797646076.876369   23609 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "ProbLSTM", "L": 96, "time": "tide", "target": "sdiff", "lr": 0.0001, "best_epoch": 18, "max_epochs": 150, "val": {"RMSE": 0.031983477629859536, "MAE": 0.02555574344422606, "MAPE": 1.4382479339272425, "NLL": -1.9552331640615208, "CRPS": 0.018470425867852712, "PICP80": 0.9031007751937985, "MPIW80": 0.10850612311528347, "PICP90": 0.9637273901808786, "MPIW90": 0.13926610130336242, "PICP95": 0.9864018087855297, "MPIW95": 0.16594579502358967}, "secs": 226}
+2026-12-19 02:11:45 end xtune_ProbLSTM_6 rc=0
+2026-12-19 02:11:45 start xtune_ProbLSTM_8
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797646306.146000   25031 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797646307.170276   25031 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "ProbLSTM", "L": 168, "time": "none", "target": "raw", "lr": 0.0001, "best_epoch": 95, "max_epochs": 150, "val": {"RMSE": 0.021535498179556245, "MAE": 0.01681233960493352, "MAPE": 0.9500595514201275, "NLL": -2.4275379916947823, "CRPS": 0.011983988992571328, "PICP80": 0.8899547803617571, "MPIW80": 0.06563513241291508, "PICP90": 0.9592377260981912, "MPIW90": 0.08424178043818738, "PICP95": 0.9834302325581395, "MPIW95": 0.10038027271666121}, "secs": 1528}
+2026-12-19 02:37:17 end xtune_ProbLSTM_8 rc=0
+2026-12-19 02:37:17 start xtune_ProbLSTM_12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797647837.933524   30337 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797647839.011277   30337 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "ProbLSTM", "L": 168, "time": "tide", "target": "raw", "lr": 0.0001, "best_epoch": 16, "max_epochs": 150, "val": {"RMSE": 0.08084152360683461, "MAE": 0.06767644921913211, "MAPE": 3.7522828895294174, "NLL": -0.9916351841310688, "CRPS": 0.04765611107903146, "PICP80": 0.6458979328165375, "MPIW80": 0.16638180042631073, "PICP90": 0.787015503875969, "MPIW90": 0.21354872893751606, "PICP95": 0.8742248062015504, "MPIW95": 0.25445900522927584}, "secs": 361}
+2026-12-19 02:43:23 end xtune_ProbLSTM_12 rc=0
+2026-12-19 02:43:23 start xtune_ProbLSTM_15
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797648203.475162   31600 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797648204.451687   31600 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "ProbLSTM", "L": 168, "time": "tide", "target": "sdiff", "lr": 0.001, "best_epoch": 5, "max_epochs": 150, "val": {"RMSE": 0.030990026394509606, "MAE": 0.024387979238492594, "MAPE": 1.372211198654186, "NLL": -2.025239861807623, "CRPS": 0.017531980279871556, "PICP80": 0.88171834625323, "MPIW80": 0.09527031410491851, "PICP90": 0.942764857881137, "MPIW90": 0.12227812435287261, "PICP95": 0.9733850129198967, "MPIW95": 0.14570337196077512}, "secs": 207}
+2026-12-19 02:46:53 end xtune_ProbLSTM_15 rc=0
+2026-12-19 02:46:53 start xtune_DeepAR_0
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797648414.299536   32344 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797648415.379903   32344 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "DeepAR", "L": 96, "time": "none", "target": "raw", "lr": 0.0001, "best_epoch": 75, "max_epochs": 150, "val": {"RMSE": 0.031115142156150345, "MAE": 0.023876571342240124, "MAPE": 1.3458216622033752, "NLL": -1.95875783749423, "CRPS": 0.018181361985112016, "PICP80": 0.9441537467700258, "MPIW80": 0.12123701738225566, "PICP90": 0.9785529715762273, "MPIW90": 0.15560602719660274, "PICP95": 0.9912467700258398, "MPIW95": 0.185416017623372}, "secs": 790}
+2026-12-19 03:00:08 end xtune_DeepAR_0 rc=0
+2026-12-19 03:00:08 start xfinal_ProbLSTM_45
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797649208.811546    1201 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797649209.933186    1201 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "ProbLSTM", "seed": 45, "RMSE": 0.022257010145284153, "MAE": 0.01715172540634623, "MAPE": 0.9852416208613787, "NLL": -2.40259030298515, "CRPS": 0.012335940121910588, "PICP80": 0.8402131782945736, "MPIW80": 0.06157085766914254, "PICP90": 0.9258397932816538, "MPIW90": 0.07902534027849652, "PICP95": 0.9651162790697675, "MPIW95": 0.09416450088567378, "secs": 149}
+2026-12-19 03:02:41 end xfinal_ProbLSTM_45 rc=0
+2026-12-19 03:02:41 start xfinal_ProbLSTM_47
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797649362.125207    1665 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797649363.157565    1665 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "ProbLSTM", "seed": 47, "RMSE": 0.022475676837005836, "MAE": 0.017597141254442086, "MAPE": 1.0233569347733409, "NLL": -2.4046724304459954, "CRPS": 0.012464487415476639, "PICP80": 0.8264857881136951, "MPIW80": 0.05952527529489161, "PICP90": 0.9221576227390181, "MPIW90": 0.07639986372493715, "PICP95": 0.9646317829457365, "MPIW95": 0.09103605261349054, "secs": 147}
+2026-12-19 03:05:12 end xfinal_ProbLSTM_47 rc=0
+2026-12-19 03:05:12 start xfinal_ProbLSTM_49
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797649512.836277    2109 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797649513.798479    2109 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "ProbLSTM", "seed": 49, "RMSE": 0.022030332903830465, "MAE": 0.017330292761067158, "MAPE": 1.0032917981131069, "NLL": -2.423475934047616, "CRPS": 0.01223280005911343, "PICP80": 0.844250645994832, "MPIW80": 0.06052057434649931, "PICP90": 0.9335594315245478, "MPIW90": 0.07767731622778873, "PICP95": 0.9705749354005168, "MPIW95": 0.09255823115662937, "secs": 161}
+2026-12-19 03:07:56 end xfinal_ProbLSTM_49 rc=0
+2026-12-19 03:07:56 start xtune_DeepAR_4
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797649677.428337    2599 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797649678.485838    2599 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "DeepAR", "L": 96, "time": "tide", "target": "raw", "lr": 0.0001, "best_epoch": 96, "max_epochs": 150, "val": {"RMSE": 0.037387872105356434, "MAE": 0.029432171055935683, "MAPE": 1.6551943162898795, "NLL": -0.12551427077610866, "CRPS": 0.023141388810528653, "PICP80": 0.41524547803617573, "MPIW80": 0.040500948034843144, "PICP90": 0.5229005167958657, "MPIW90": 0.051982404033641204, "PICP95": 0.6087855297157623, "MPIW95": 0.06194085483738442}, "secs": 993}
+2026-12-19 03:24:34 end xtune_DeepAR_4 rc=0
+2026-12-19 03:24:34 start xtune_DeepAR_9
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797650674.426685    2713 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797650675.352595    2713 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "DeepAR", "L": 168, "time": "none", "target": "raw", "lr": 0.001, "best_epoch": 16, "max_epochs": 150, "val": {"RMSE": 0.04202765811935712, "MAE": 0.03192729843506784, "MAPE": 1.8426118009365833, "NLL": -1.6329519330248847, "CRPS": 0.025185759814053573, "PICP80": 0.9506782945736434, "MPIW80": 0.17780149986155389, "PICP90": 0.9839793281653747, "MPIW90": 0.2282057544835565, "PICP95": 0.9954457364341085, "MPIW95": 0.2719239283811098}, "secs": 394}
+2026-12-19 03:31:12 end xtune_DeepAR_9 rc=0
+2026-12-19 03:31:12 start xtune_DeepAR_12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797651072.715156    2763 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797651073.744072    2763 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
