@@ -3,3 +3,12 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797673110.674926   21649 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797673111.804172   21649 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "Informer-G", "seed": 46, "RMSE": 0.034000069697973055, "MAE": 0.026676364511207883, "MAPE": 1.5646570854156594, "NLL": -1.995316830083207, "CRPS": 0.018820285673653098, "PICP80": 0.8332041343669251, "MPIW80": 0.08893632401073748, "PICP90": 0.9198320413436692, "MPIW90": 0.11414853607909839, "PICP95": 0.9571382428940568, "MPIW95": 0.13601637005090447, "secs": 444}
+2026-12-19 09:45:59 end final_Informer-G_46 rc=0
+2026-12-19 09:45:59 start final_Informer_47
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797673559.851712   22085 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797673561.248711   22085 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/keras/src/optimizers/base_optimizer.py:867: UserWarning: Gradients do not exist for variables ['informer_gp/dense_35/kernel', 'informer_gp/dense_35/bias'] when minimizing the loss. If using `model.compile()`, did you forget to provide a `loss` argument?
+  warnings.warn(

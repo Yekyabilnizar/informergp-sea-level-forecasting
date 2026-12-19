@@ -3,3 +3,10 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797673175.888700   21780 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797673177.169245   21780 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "Informer-G", "seed": 47, "RMSE": 0.028945047749235776, "MAE": 0.023170441886427837, "MAPE": 1.3374026586660608, "NLL": -2.1167551943367657, "CRPS": 0.016360344567905933, "PICP80": 0.8564276485788114, "MPIW80": 0.08458156402818534, "PICP90": 0.9380490956072352, "MPIW90": 0.10855926215178659, "PICP95": 0.9759043927648579, "MPIW95": 0.12935633938448998, "secs": 2252}
+2026-12-19 10:17:12 end final_Informer-G_47 rc=0
+2026-12-19 10:17:12 start final_Informer-G_48
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797675433.357809   23835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797675434.674956   23835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
