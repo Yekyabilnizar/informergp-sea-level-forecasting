@@ -272,7 +272,9 @@ def tune(kind, max_ep=150, grid=GRID):
     done = set()
     if os.path.exists(TUNE):
         for l in open(TUNE):
-            r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+            r = json.loads(l)
+            if "L" in r:                              # SARIMA rows share this file and have no grid keys
+                done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
     part = os.environ.get("TUNE_PART")               # "i/n": this worker takes every n-th configuration
     for j, (L, tk, tg, lr) in enumerate(itertools.product(*grid.values())):
         if kind == "DeepAR" and tg != "raw":      # DeepAR models the level autoregressively
@@ -296,7 +298,7 @@ def tune(kind, max_ep=150, grid=GRID):
 
 def selected(kind):
     rows = [json.loads(l) for l in open(TUNE)] if os.path.exists(TUNE) else []
-    cand = [r for r in rows if r["kind"] == kind]
+    cand = [r for r in rows if r["kind"] == kind and "L" in r]
     assert cand, f"run tune {kind} first"
     return min(cand, key=lambda r: r["val"]["RMSE"])
 

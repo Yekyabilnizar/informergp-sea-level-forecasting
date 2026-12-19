@@ -1,0 +1,4 @@
+{"kind": "LSTM", "L": 24, "time": "tide", "target": "sdiff", "lr": 0.001, "selected_L": 96, "best_epoch": 2, "val": {"RMSE": 0.027255268193598536, "MAE": 0.021713262631271386, "MAPE": 1.2181868507434583}, "secs": 29}
+{"kind": "LSTM", "L": 48, "time": "tide", "target": "sdiff", "lr": 0.001, "selected_L": 96, "best_epoch": 68, "val": {"RMSE": 0.014622594781821176, "MAE": 0.0114286657686824, "MAPE": 0.6412675370887103}, "secs": 341}
+{"kind": "LSTM", "L": 96, "time": "tide", "target": "sdiff", "lr": 0.001, "selected_L": 96, "best_epoch": 95, "val": {"RMSE": 0.010929108658030958, "MAE": 0.008404219029519818, "MAPE": 0.47136671178935624}, "secs": 882}
+{"kind": "LSTM", "L": 336, "time": "tide", "target": "sdiff", "lr": 0.001, "selected_L": 96, "best_epoch": 3, "val": {"RMSE": 0.027148593071747728, "MAE": 0.021348867084680874, "MAPE": 1.190334035481883}, "secs": 369}

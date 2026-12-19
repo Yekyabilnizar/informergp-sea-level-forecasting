@@ -8,3 +8,825 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797637054.399190     489 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797637055.469002     489 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "InformerGP", "L": 168, "time": "tide", "target": "raw", "lr": 0.001, "best_epoch": 14, "beta": 0.5, "max_epochs": 150, "val": {"RMSE": 0.04557374461181329, "MAE": 0.035804672760232935, "MAPE": 1.9855517318502305, "NLL": -1.6462311266507381, "CRPS": 0.025622099461012075, "PICP80": 0.7433785529715762, "MPIW80": 0.10083525626789475, "PICP90": 0.8512596899224806, "MPIW90": 0.12942065029302613, "PICP95": 0.905264857881137, "MPIW95": 0.15421421655628456}, "secs": 759}
+2026-12-18 23:50:17 end tune_InformerGP_13 rc=0
+2026-12-18 23:50:17 start tune_InformerGP_14
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797637818.191086    1915 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797637819.301365    1915 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "InformerGP", "L": 168, "time": "tide", "target": "sdiff", "lr": 0.0001, "best_epoch": 9, "beta": 0.5, "max_epochs": 150, "val": {"RMSE": 0.029492077841035753, "MAE": 0.022783424091359344, "MAPE": 1.28147596203573, "NLL": -2.0526327556137036, "CRPS": 0.016787051261218825, "PICP80": 0.8878552971576228, "MPIW80": 0.09504685921325409, "PICP90": 0.9444121447028424, "MPIW90": 0.12199132310437343, "PICP95": 0.9730943152454781, "MPIW95": 0.14536162719481602}, "secs": 4493}
+2026-12-19 01:05:15 end tune_InformerGP_14 rc=0
+2026-12-19 01:05:15 start extra_SARIMA
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642316.394059    6578 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642317.515744    6578 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+{"kind": "SARIMA", "order": [1, 0, 1], "seasonal_order": [0, 1, 1, 24], "aic": -22991.558186205613, "val": {"RMSE": 0.04054604636583689, "MAE": 0.03259115006599713, "MAPE": 1.8567218961632679, "NLL": -1.783637744828225, "CRPS": 0.02293500005583363, "PICP80": 0.6919896640826874, "MPIW80": 0.08249030450668395, "PICP90": 0.8175710594315245, "MPIW90": 0.10587515961442479, "PICP95": 0.8934431524547803, "MPIW95": 0.1261580339439069}, "secs": 13}
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+{"kind": "SARIMA", "order": [1, 0, 1], "seasonal_order": [1, 1, 1, 24], "aic": -24661.38637203124, "val": {"RMSE": 0.024049920544092322, "MAE": 0.01914677016526604, "MAPE": 1.0908479681090135, "NLL": -2.334544108246025, "CRPS": 0.013417471757109126, "PICP80": 0.7671188630490956, "MPIW80": 0.0552276472807368, "PICP90": 0.8708979328165375, "MPIW90": 0.07088391788520279, "PICP95": 0.9265826873385012, "MPIW95": 0.08446339775265052}, "secs": 18}
+{"kind": "SARIMA", "order": [2, 0, 1], "seasonal_order": [0, 1, 1, 24], "aic": -25277.84798415992, "val": {"RMSE": 0.03336419777948908, "MAE": 0.026500547507692273, "MAPE": 1.4907679702219108, "NLL": -2.054225183149548, "CRPS": 0.01843016968519985, "PICP80": 0.8282299741602067, "MPIW80": 0.08764242831376241, "PICP90": 0.916375968992248, "MPIW90": 0.11248783893098022, "PICP95": 0.9606266149870801, "MPIW95": 0.1340375273464794}, "secs": 16}
+{"kind": "SARIMA", "order": [2, 0, 1], "seasonal_order": [1, 1, 1, 24], "aic": -26065.09394462918, "val": {"RMSE": 0.015229256823881536, "MAE": 0.01181531614985295, "MAPE": 0.6652840105137915, "NLL": -2.77022838896351, "CRPS": 0.00848786028906522, "PICP80": 0.851421188630491, "MPIW80": 0.043061284799876434, "PICP90": 0.9274547803617571, "MPIW90": 0.05526856069515061, "PICP95": 0.9592700258397933, "MPIW95": 0.06585655201467788}, "secs": 28}
+{"kind": "SARIMA", "order": [2, 1, 1], "seasonal_order": [0, 1, 1, 24], "aic": -24184.738709592923, "val": {"RMSE": 0.06719454790840405, "MAE": 0.051929198913530684, "MAPE": 2.945851664327766, "NLL": -1.3380920018626743, "CRPS": 0.03794815872903816, "PICP80": 0.8796834625322998, "MPIW80": 0.2231439654949925, "PICP90": 0.9496124031007752, "MPIW90": 0.286402179081103, "PICP95": 0.9775516795865633, "MPIW95": 0.3412692454179777}, "secs": 13}
+{"kind": "SARIMA", "order": [2, 1, 1], "seasonal_order": [1, 1, 1, 24], "aic": -24562.63675282818, "val": {"RMSE": 0.04481896653689386, "MAE": 0.03460544275790396, "MAPE": 1.963139912153829, "NLL": -1.700448821243556, "CRPS": 0.025531306858638362, "PICP80": 0.8815891472868217, "MPIW80": 0.1504294532975302, "PICP90": 0.9479651162790698, "MPIW90": 0.19307411305890096, "PICP95": 0.9755167958656331, "MPIW95": 0.23006199563411048}, "secs": 28}
+{"kind": "SARIMA", "seed": 0, "RMSE": 0.01585825961578203, "MAE": 0.012237366696799635, "MAPE": 0.7005343857877531, "NLL": -2.7356580424950203, "CRPS": 0.008837787284529197, "PICP80": 0.8220284237726099, "MPIW80": 0.04291693292113776, "PICP90": 0.9069444444444444, "MPIW90": 0.05508328706458887, "PICP95": 0.9496447028423772, "MPIW95": 0.0656357848672333, "secs": 27}
+2026-12-19 01:07:44 end extra_SARIMA rc=0
+2026-12-19 01:07:44 start xtune_ProbLSTM_0
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642464.964225    6800 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642466.026098    6800 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:07:48 end xtune_ProbLSTM_0 rc=1
+2026-12-19 01:07:48 start xtune_ProbLSTM_1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642468.872532    6802 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642469.939502    6802 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:07:52 end xtune_ProbLSTM_1 rc=1
+2026-12-19 01:07:52 start xtune_ProbLSTM_2
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642472.717170    6824 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642473.808446    6824 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:07:56 end xtune_ProbLSTM_2 rc=1
+2026-12-19 01:07:56 start xtune_ProbLSTM_3
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642476.632811    6826 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642477.657005    6826 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:00 end xtune_ProbLSTM_3 rc=1
+2026-12-19 01:08:00 start xtune_ProbLSTM_4
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642480.597350    6828 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642481.688532    6828 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:04 end xtune_ProbLSTM_4 rc=1
+2026-12-19 01:08:04 start xtune_ProbLSTM_5
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642484.683143    6834 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642485.759640    6834 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:08 end xtune_ProbLSTM_5 rc=1
+2026-12-19 01:08:08 start xtune_ProbLSTM_6
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642488.764051    6836 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642489.847616    6836 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:12 end xtune_ProbLSTM_6 rc=1
+2026-12-19 01:08:12 start xtune_ProbLSTM_7
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642492.767180    6854 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642493.822935    6854 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:16 end xtune_ProbLSTM_7 rc=1
+2026-12-19 01:08:16 start xtune_ProbLSTM_8
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642496.691831    6860 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642497.745624    6860 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:20 end xtune_ProbLSTM_8 rc=1
+2026-12-19 01:08:20 start xtune_ProbLSTM_9
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642500.701384    6862 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642501.803991    6862 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:24 end xtune_ProbLSTM_9 rc=1
+2026-12-19 01:08:24 start xtune_ProbLSTM_10
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642504.707994    6868 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642505.762375    6868 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:28 end xtune_ProbLSTM_10 rc=1
+2026-12-19 01:08:28 start xtune_ProbLSTM_11
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642508.783022    6870 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642509.837311    6870 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:32 end xtune_ProbLSTM_11 rc=1
+2026-12-19 01:08:32 start xtune_ProbLSTM_12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642512.728239    6884 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642513.801523    6884 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:36 end xtune_ProbLSTM_12 rc=1
+2026-12-19 01:08:36 start xtune_ProbLSTM_13
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642516.676035    6894 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642517.740934    6894 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:40 end xtune_ProbLSTM_13 rc=1
+2026-12-19 01:08:40 start xtune_ProbLSTM_14
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642520.553537    6896 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642521.585307    6896 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:43 end xtune_ProbLSTM_14 rc=1
+2026-12-19 01:08:43 start xtune_ProbLSTM_15
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642524.448734    6902 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642525.613732    6902 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:48 end xtune_ProbLSTM_15 rc=1
+2026-12-19 01:08:48 start xtune_DeepAR_0
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642528.520663    6904 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642529.582909    6904 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:52 end xtune_DeepAR_0 rc=1
+2026-12-19 01:08:52 start xtune_DeepAR_1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642532.479177    6906 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642533.543278    6906 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:08:56 end xtune_DeepAR_1 rc=1
+2026-12-19 01:08:56 start xtune_DeepAR_4
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642536.602563    6932 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642537.702472    6932 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:00 end xtune_DeepAR_4 rc=1
+2026-12-19 01:09:00 start xtune_DeepAR_5
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642540.737440    6934 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642541.799936    6934 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:04 end xtune_DeepAR_5 rc=1
+2026-12-19 01:09:04 start xtune_DeepAR_8
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642544.747337    6948 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642545.822851    6948 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:08 end xtune_DeepAR_8 rc=1
+2026-12-19 01:09:08 start xtune_DeepAR_9
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642548.875851    6958 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642549.995646    6958 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:12 end xtune_DeepAR_9 rc=1
+2026-12-19 01:09:12 start xtune_DeepAR_12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642553.096682    6961 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642554.187991    6961 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:16 end xtune_DeepAR_12 rc=1
+2026-12-19 01:09:16 start xtune_DeepAR_13
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642557.210029    6967 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642558.310750    6967 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:20 end xtune_DeepAR_13 rc=1
+2026-12-19 01:09:20 start xtune_GRU_0
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642561.251374    6969 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642562.330621    6969 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:24 end xtune_GRU_0 rc=1
+2026-12-19 01:09:24 start xtune_GRU_1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642565.389135    6983 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642566.581649    6983 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:29 end xtune_GRU_1 rc=1
+2026-12-19 01:09:29 start xtune_GRU_2
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642569.854873    6997 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642571.013180    6997 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:33 end xtune_GRU_2 rc=1
+2026-12-19 01:09:33 start xtune_GRU_3
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642573.998584    6999 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642575.076507    6999 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:37 end xtune_GRU_3 rc=1
+2026-12-19 01:09:37 start xtune_GRU_4
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642577.966530    7013 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642579.022212    7013 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:41 end xtune_GRU_4 rc=1
+2026-12-19 01:09:41 start xtune_GRU_5
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642581.992547    7023 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642583.077578    7023 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:45 end xtune_GRU_5 rc=1
+2026-12-19 01:09:45 start xtune_GRU_6
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642586.126518    7025 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642587.302859    7025 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:49 end xtune_GRU_6 rc=1
+2026-12-19 01:09:49 start xtune_GRU_7
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642590.264582    7031 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642591.354779    7031 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:53 end xtune_GRU_7 rc=1
+2026-12-19 01:09:53 start xtune_GRU_8
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642594.220351    7033 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642595.262839    7033 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:09:57 end xtune_GRU_8 rc=1
+2026-12-19 01:09:57 start xtune_GRU_9
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642598.190605    7047 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642599.248281    7047 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:01 end xtune_GRU_9 rc=1
+2026-12-19 01:10:01 start xtune_GRU_10
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642602.082838    7057 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642603.122086    7057 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:05 end xtune_GRU_10 rc=1
+2026-12-19 01:10:05 start xtune_GRU_11
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642606.022488    7059 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642607.164469    7059 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:09 end xtune_GRU_11 rc=1
+2026-12-19 01:10:09 start xtune_GRU_12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642610.125703    7065 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642611.191065    7065 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:13 end xtune_GRU_12 rc=1
+2026-12-19 01:10:13 start xtune_GRU_13
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642614.251787    7067 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642615.304508    7067 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:17 end xtune_GRU_13 rc=1
+2026-12-19 01:10:17 start xtune_GRU_14
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642618.392631    7081 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642619.486801    7081 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:22 end xtune_GRU_14 rc=1
+2026-12-19 01:10:22 start xtune_GRU_15
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642622.467056    7091 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642623.574962    7091 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:26 end xtune_GRU_15 rc=1
+2026-12-19 01:10:26 start xtune_DLinear_0
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642626.541595    7093 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642627.618654    7093 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:30 end xtune_DLinear_0 rc=1
+2026-12-19 01:10:30 start xtune_DLinear_1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642630.494486    7099 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642631.569025    7099 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:34 end xtune_DLinear_1 rc=1
+2026-12-19 01:10:34 start xtune_DLinear_2
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642634.616781    7101 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642635.708252    7101 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:38 end xtune_DLinear_2 rc=1
+2026-12-19 01:10:38 start xtune_DLinear_3
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642638.708135    7103 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642639.826215    7103 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:42 end xtune_DLinear_3 rc=1
+2026-12-19 01:10:42 start xtune_DLinear_4
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642642.923802    7125 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642644.032086    7125 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:46 end xtune_DLinear_4 rc=1
+2026-12-19 01:10:46 start xtune_DLinear_5
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642647.105190    7127 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642648.258000    7127 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:50 end xtune_DLinear_5 rc=1
+2026-12-19 01:10:50 start xtune_DLinear_6
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642651.419333    7145 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642652.550720    7145 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:55 end xtune_DLinear_6 rc=1
+2026-12-19 01:10:55 start xtune_DLinear_7
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642655.696074    7159 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642656.866324    7159 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:10:59 end xtune_DLinear_7 rc=1
+2026-12-19 01:10:59 start xtune_DLinear_8
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642659.925415    7173 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642661.045344    7173 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:11:03 end xtune_DLinear_8 rc=1
+2026-12-19 01:11:03 start xtune_DLinear_9
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642664.131748    7187 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642665.253412    7187 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:11:07 end xtune_DLinear_9 rc=1
+2026-12-19 01:11:07 start xtune_DLinear_10
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642668.254850    7189 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642669.370516    7189 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:11:11 end xtune_DLinear_10 rc=1
+2026-12-19 01:11:11 start xtune_DLinear_11
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642672.348328    7203 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642673.422493    7203 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:11:15 end xtune_DLinear_11 rc=1
+2026-12-19 01:11:15 start xtune_DLinear_12
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642676.347483    7213 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642677.414106    7213 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:11:19 end xtune_DLinear_12 rc=1
+2026-12-19 01:11:19 start xtune_DLinear_13
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642680.313575    7215 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642681.426813    7215 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:11:23 end xtune_DLinear_13 rc=1
+2026-12-19 01:11:23 start xtune_DLinear_14
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642684.280740    7221 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642685.392624    7221 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:11:28 end xtune_DLinear_14 rc=1
+2026-12-19 01:11:28 start xtune_DLinear_15
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642688.557881    7223 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642689.731272    7223 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 418, in <module>
+    tune(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 150)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/informergp-sea-level-forecasting/src/extra_baselines.py", line 275, in tune
+    r = json.loads(l); done.add((r["kind"], r["L"], r["time"], r["target"], r["lr"]))
+                                            ~^^^^^
+KeyError: 'L'
+2026-12-19 01:11:32 end xtune_DLinear_15 rc=1
+2026-12-19 01:14:32 start senslen_LSTM_48
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642872.809637    7747 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797642873.916953    7747 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "LSTM", "L": 48, "time": "tide", "target": "sdiff", "lr": 0.001, "selected_L": 96, "best_epoch": 68, "val": {"RMSE": 0.014622594781821176, "MAE": 0.0114286657686824, "MAPE": 0.6412675370887103}, "secs": 341}
+2026-12-19 01:20:18 end senslen_LSTM_48 rc=0
+2026-12-19 01:20:18 start senslen_LSTM_168
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797643218.741258   10810 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797643219.881233   10810 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
