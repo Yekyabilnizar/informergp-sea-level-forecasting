@@ -3,3 +3,26 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797680316.669576   27662 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797680317.896405   27662 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "LSTM", "seed": 50, "RMSE": 0.006168846384486955, "MAE": 0.0048052387809358115, "MAPE": 0.28192893809610686, "secs": 494}
+2026-12-19 11:46:54 end final_LSTM_50 rc=0
+2026-12-19 11:46:54 start final_Informer-G_50
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797680815.269404   28711 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797680816.671738   28711 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "Informer-G", "seed": 50, "RMSE": 0.02573388679970709, "MAE": 0.02043811946367278, "MAPE": 1.1769265375160356, "NLL": -2.2549020225815193, "CRPS": 0.014411317834190262, "PICP80": 0.8413759689922481, "MPIW80": 0.07153423946177691, "PICP90": 0.9304263565891473, "MPIW90": 0.09181320236608455, "PICP95": 0.9722222222222222, "MPIW95": 0.10940217840315006, "secs": 3138}
+2026-12-19 12:39:18 end final_Informer-G_50 rc=0
+2026-12-19 12:39:18 start curves_Informer
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797683959.662819   32696 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797683961.287973   32696 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/tmp/claude-0/s/764105341656/scratchpad/venv/lib/python3.13/site-packages/keras/src/optimizers/base_optimizer.py:867: UserWarning: Gradients do not exist for variables ['informer_gp/dense_35/kernel', 'informer_gp/dense_35/bias'] when minimizing the loss. If using `model.compile()`, did you forget to provide a `loss` argument?
+  warnings.warn(
+Informer epochs 16
+2026-12-19 13:13:21 end curves_Informer rc=0
+2026-12-19 13:13:21 start final_InformerGP-fixp_41
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797686001.756411    1699 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797686002.854105    1699 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
