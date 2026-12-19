@@ -1,0 +1,5 @@
+2026-12-19 19:40:57 start xtune_GRU_1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797709258.185631   13857 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797709259.270332   13857 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
