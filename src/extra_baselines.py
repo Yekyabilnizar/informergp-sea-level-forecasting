@@ -326,7 +326,7 @@ def gpr_features(z, tf_, starts, P, h):
     return np.concatenate([lags, tf_[starts + h]], 1)
 
 
-def gpr_run(z, tk, P, fit_split, eval_split, n_restarts=2):
+def gpr_run(z, tk, P, fit_split, eval_split, n_restarts=2, ckpt=None):
     from sklearn.gaussian_process import GaussianProcessRegressor
     from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel
     tf_ = time_feats(len(z), tk)
@@ -334,12 +334,19 @@ def gpr_run(z, tk, P, fit_split, eval_split, n_restarts=2):
     st = lambda k: np.arange(max(rng[k][0], P), rng[k][1] - PRED_LEN + 1)
     sf, se = st(fit_split)[::GPR_STRIDE], st(eval_split)
     MU, VAR = [], []
+    if ckpt:
+        os.makedirs(ckpt, exist_ok=True)
     for h in range(PRED_LEN):
+        f = f"{ckpt}/h{h}.npz" if ckpt else None
+        if f and os.path.exists(f):                  # resume: this lead was fitted before an interruption
+            c = np.load(f); MU.append(c["m"]); VAR.append(c["v"]); continue
         k = ConstantKernel(1.0) * RBF(length_scale=np.sqrt(P)) + WhiteKernel(1e-2)
         g = GaussianProcessRegressor(k, normalize_y=True, n_restarts_optimizer=n_restarts, random_state=0)
         g.fit(gpr_features(z, tf_, sf, P, h), z[sf + h, 0])
         m, s = g.predict(gpr_features(z, tf_, se, P, h), return_std=True)
         MU.append(m); VAR.append(s ** 2)
+        if f:
+            np.savez(f + ".tmp.npz", m=m, v=s ** 2); os.replace(f + ".tmp.npz", f)
     Y = np.stack([z[s:s + PRED_LEN, 0] for s in se])
     return np.stack(MU, 1)[..., None], np.stack(VAR, 1)[..., None], Y[..., None], se
 
@@ -347,15 +354,22 @@ def gpr_run(z, tk, P, fit_split, eval_split, n_restarts=2):
 def gpr(grid=dict(P=[24, 48], time=["none", "tide"])):
     est, sc, z = load(DATA)
     os.makedirs(OUT, exist_ok=True)
-    recs = []
+    recs = {}
+    if os.path.exists(TUNE):                         # resume: keep configurations already evaluated
+        for l in open(TUNE):
+            r = json.loads(l)
+            if r["kind"] == "GPR":
+                recs[(r["P"], r["time"])] = r
     for P, tk in itertools.product(grid["P"], grid["time"]):
+        if (P, tk) in recs:
+            continue
         t = time.time()
-        mu, var, y, _ = gpr_run(z, tk, P, "train", "val")
+        mu, var, y, _ = gpr_run(z, tk, P, "train", "val", ckpt=f"{OUT}/ckpt/gpr_val_P{P}_{tk}")
         r = dict(kind="GPR", P=P, time=tk, val=metrics(y, mu, var, sc), secs=round(time.time() - t))
-        print(json.dumps(r), flush=True); open(TUNE, "a").write(json.dumps(r) + "\n"); recs.append(r)
-    b = min(recs, key=lambda r: r["val"]["RMSE"])
+        print(json.dumps(r), flush=True); open(TUNE, "a").write(json.dumps(r) + "\n"); recs[(P, tk)] = r
+    b = min(recs.values(), key=lambda r: r["val"]["RMSE"])
     t = time.time()
-    mu, var, y, se = gpr_run(z, b["time"], b["P"], "trval", "test")
+    mu, var, y, se = gpr_run(z, b["time"], b["P"], "trval", "test", ckpt=f"{OUT}/ckpt/gpr_test")
     return save("GPR", 0, mu, var, y, se, sc, time.time() - t)
 
 
