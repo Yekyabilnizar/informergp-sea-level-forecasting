@@ -19,3 +19,10 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1797676612.823245   24569 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
 I0000 00:00:1797676614.850753   24569 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"kind": "InformerGP", "seed": 49, "RMSE": 0.03142566499694532, "MAE": 0.02400679712977708, "MAPE": 1.365852033822843, "NLL": -2.056140172119372, "CRPS": 0.017422596903170214, "PICP80": 0.8422157622739018, "MPIW80": 0.08836799220186516, "PICP90": 0.9174095607235142, "MPIW90": 0.11341909009949921, "PICP95": 0.962015503875969, "MPIW95": 0.13514718155579705, "secs": 3242, "kernel": {"period": 12.427385330200195, "l_per": 0.9709254503250122, "l_se": 23.970848083496094, "amp_per": 0.7949565649032593, "amp_se": 0.4966098964214325}}
+2026-12-19 11:31:01 end final_InformerGP_49 rc=0
+2026-12-19 11:31:01 start final_LSTM_50
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797679861.764676   27009 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797679862.842040   27009 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
